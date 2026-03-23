@@ -1,0 +1,121 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 4,
+  "boxShadow": "none",
+  "buttonVariant": "SECONDARY",
+  "childStylesheet": {
+    "button": {
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}"
+    }
+  },
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "groupButtons.groupButton2.buttonColor"
+    },
+    {
+      "key": "groupButtons.groupButton2.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton3.isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "groupButtons.groupButton2.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton2.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton3.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton1.isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "groupButtons.groupButton2.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton3.onClick"
+    }
+  ],
+  "groupButtons": {
+    "groupButton2": {
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonType": "SIMPLE",
+      "disabledWhenInvalid": false,
+      "iconName": "add",
+      "id": "groupButton2",
+      "index": 0,
+      "isDisabled": "{{ SalesFunctions.isCreateMode() || !SalesFunctions.isEditMode() }}\n",
+      "isVisible": true,
+      "label": "Nieuwe regel",
+      "menuItems": {},
+      "onClick": "{{ SalesLineFunctions.openAddModal() }}",
+      "placement": "CENTER",
+      "widgetId": ""
+    },
+    "groupButton3": {
+      "buttonColor": "#b91c1c",
+      "buttonType": "SIMPLE",
+      "disabledWhenInvalid": false,
+      "iconName": "trash",
+      "id": "groupButton3",
+      "index": 1,
+      "isDisabled": "{{ SalesFunctions.isCreateMode() || !SalesFunctions.isEditMode() || !SalesLine_Table.selectedRow?._id }}\n",
+      "isVisible": true,
+      "label": "",
+      "menuItems": {
+        "menuItem3": {
+          "backgroundColor": "#b91c1c",
+          "disabledWhenInvalid": false,
+          "iconAlign": "right",
+          "iconColor": "#FFFFFF",
+          "iconName": "trash",
+          "id": "menuItem3",
+          "index": 0,
+          "isDisabled": false,
+          "isVisible": true,
+          "label": "Delete",
+          "onClick": "",
+          "textColor": "#FFFFFF",
+          "widgetId": ""
+        }
+      },
+      "onClick": "{{showModal(SL_Delete_Modal.name);}}",
+      "placement": "CENTER",
+      "widgetId": ""
+    }
+  },
+  "isCanvas": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "1ewlral03u",
+  "leftColumn": 56,
+  "minWidth": 450,
+  "mobileBottomRow": 56,
+  "mobileLeftColumn": 18,
+  "mobileRightColumn": 42,
+  "mobileTopRow": 52,
+  "needsErrorInfo": false,
+  "orientation": "horizontal",
+  "originalBottomRow": 55,
+  "originalTopRow": 51,
+  "parentColumnSpace": 17.046875,
+  "parentId": "7qxv6d1dsv",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "topRow": 0,
+  "type": "BUTTON_GROUP_WIDGET",
+  "version": 1,
+  "widgetId": "o34dvzk9ka",
+  "widgetName": "SalesLine_ButtonGroup"
+}

@@ -1,0 +1,66 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 65,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "cube-add",
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{\n  !(\n    (PurchDeliveryFunctions.state?.newLines || [])\n      .some(r => Number(r.QtyToReceive || 0) > 0)\n  )\n}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "2yk18szplh",
+  "leftColumn": 53,
+  "minWidth": 120,
+  "mobileBottomRow": 52,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 16,
+  "mobileTopRow": 48,
+  "needsErrorInfo": false,
+  "onClick": "{{ PurchDeliveryFunctions.postDelivery() ;\ncloseModal(PD_Modal.name);}}",
+  "originalBottomRow": 65,
+  "originalTopRow": 61,
+  "parentColumnSpace": 12.72662353515625,
+  "parentId": "w5l6zx06sh",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "text": "Boeken",
+  "tooltip": "",
+  "topRow": 61,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "uysy7pmwjb",
+  "widgetName": "PD_Post_Btn"
+}

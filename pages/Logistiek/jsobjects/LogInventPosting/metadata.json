@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_df9146ed-3290-4836-a7f6-d2a34db43933",
+  "id": "Logistiek_LogInventPosting",
+  "unpublishedCollection": {
+    "name": "LogInventPosting",
+    "pageId": "Logistiek",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

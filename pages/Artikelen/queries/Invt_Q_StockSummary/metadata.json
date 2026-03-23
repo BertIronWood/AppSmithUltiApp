@@ -1,0 +1,114 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_29c2b11e-4349-4b29-8707-1fa1effd40d9",
+  "id": "Artikelen_Invt_Q_StockSummary",
+  "pluginId": "mongo-plugin",
+  "pluginType": "DB",
+  "unpublishedAction": {
+    "actionConfiguration": {
+      "encodeParamsToggle": true,
+      "formData": {
+        "aggregate": {
+          "arrayPipelines": {
+            "data": "{{ (() => {\n  const itemId = Invt_Controller.getSelectedItemId();\n  const loc = Invt_Controller.getLocationValue();\n\n  if (!itemId) return [{ $limit: 0 }];\n\n  const baseMatch = {\n    ...(loc !== \"ALL\" ? { InventLocationId: loc } : {})\n  };\n\n  return [\n    { $match: baseMatch },\n    {\n      $addFields: {\n        ItemIdStr: { $toString: \"$ItemId\" }\n      }\n    },\n    {\n      $match: {\n        ItemIdStr: itemId\n      }\n    },\n    {\n      $facet: {\n        currentStock: [\n          {\n            $group: {\n              _id: null,\n              qty: { $sum: \"$Qty\" }\n            }\n          }\n        ],\n        firstTx: [\n          { $sort: { TxDateTime: 1, _id: 1 } },\n          { $limit: 1 },\n          {\n            $project: {\n              _id: 0,\n              TxDateTime: 1,\n              TxType: 1,\n              Qty: 1,\n              RefId: 1,\n              RefType: 1,\n              GroupId: 1,\n              InventLocationId: 1\n            }\n          }\n        ],\n        lastTx: [\n          { $sort: { TxDateTime: -1, _id: -1 } },\n          { $limit: 1 },\n          {\n            $project: {\n              _id: 0,\n              TxDateTime: 1,\n              TxType: 1,\n              Qty: 1,\n              RefId: 1,\n              RefType: 1,\n              GroupId: 1,\n              InventLocationId: 1\n            }\n          }\n        ],\n        lastReceipt: [\n          { $match: { Qty: { $gt: 0 } } },\n          { $sort: { TxDateTime: -1, _id: -1 } },\n          { $limit: 1 },\n          {\n            $project: {\n              _id: 0,\n              TxDateTime: 1,\n              TxType: 1,\n              Qty: 1,\n              RefId: 1,\n              RefType: 1,\n              GroupId: 1,\n              InventLocationId: 1\n            }\n          }\n        ],\n        lastIssue: [\n          { $match: { Qty: { $lt: 0 } } },\n          { $sort: { TxDateTime: -1, _id: -1 } },\n          { $limit: 1 },\n          {\n            $project: {\n              _id: 0,\n              TxDateTime: 1,\n              TxType: 1,\n              Qty: 1,\n              RefId: 1,\n              RefType: 1,\n              GroupId: 1,\n              InventLocationId: 1\n            }\n          }\n        ]\n      }\n    },\n    {\n      $project: {\n        _id: 0,\n        currentStock: { $ifNull: [{ $first: \"$currentStock.qty\" }, 0] },\n        firstTx: { $first: \"$firstTx\" },\n        lastTx: { $first: \"$lastTx\" },\n        lastReceipt: { $first: \"$lastReceipt\" },\n        lastIssue: { $first: \"$lastIssue\" }\n      }\n    }\n  ];\n})() }}"
+          },
+          "limit": {
+            "data": "10000"
+          }
+        },
+        "body": {
+          "data": "{\n  \"aggregate\": \"Invent_Transactions\",\n  \"pipeline\": [\n    {\n      \"$match\": {\n        \"$expr\": {\n          \"$and\": [\n            {\n              \"$or\": [\n                { \"$eq\": [\"{{ this.params.location }}\", \"ALL\"] },\n                { \"$eq\": [\"$InventLocationId\", \"{{ this.params.location }}\"] }\n              ]\n            },\n            {\n              \"$eq\": [\n                { \"$toString\": \"$ItemId\" },\n                \"{{ this.params.itemId }}\"\n              ]\n            }\n          ]\n        }\n      }\n    },\n    {\n      \"$facet\": {\n        \"currentStock\": [\n          {\n            \"$group\": {\n              \"_id\": null,\n              \"qty\": { \"$sum\": \"$Qty\" }\n            }\n          }\n        ],\n        \"firstTx\": [\n          { \"$sort\": { \"TxDateTime\": 1, \"_id\": 1 } },\n          { \"$limit\": 1 },\n          {\n            \"$project\": {\n              \"_id\": 0,\n              \"TxDateTime\": 1,\n              \"TxType\": 1,\n              \"Qty\": 1,\n              \"RefId\": 1,\n              \"RefType\": 1,\n              \"GroupId\": 1,\n              \"InventLocationId\": 1\n            }\n          }\n        ],\n        \"lastTx\": [\n          { \"$sort\": { \"TxDateTime\": -1, \"_id\": -1 } },\n          { \"$limit\": 1 },\n          {\n            \"$project\": {\n              \"_id\": 0,\n              \"TxDateTime\": 1,\n              \"TxType\": 1,\n              \"Qty\": 1,\n              \"RefId\": 1,\n              \"RefType\": 1,\n              \"GroupId\": 1,\n              \"InventLocationId\": 1\n            }\n          }\n        ],\n        \"lastReceipt\": [\n          { \"$match\": { \"Qty\": { \"$gt\": 0 } } },\n          { \"$sort\": { \"TxDateTime\": -1, \"_id\": -1 } },\n          { \"$limit\": 1 },\n          {\n            \"$project\": {\n              \"_id\": 0,\n              \"TxDateTime\": 1,\n              \"TxType\": 1,\n              \"Qty\": 1,\n              \"RefId\": 1,\n              \"RefType\": 1,\n              \"GroupId\": 1,\n              \"InventLocationId\": 1\n            }\n          }\n        ],\n        \"lastIssue\": [\n          { \"$match\": { \"Qty\": { \"$lt\": 0 } } },\n          { \"$sort\": { \"TxDateTime\": -1, \"_id\": -1 } },\n          { \"$limit\": 1 },\n          {\n            \"$project\": {\n              \"_id\": 0,\n              \"TxDateTime\": 1,\n              \"TxType\": 1,\n              \"Qty\": 1,\n              \"RefId\": 1,\n              \"RefType\": 1,\n              \"GroupId\": 1,\n              \"InventLocationId\": 1\n            }\n          }\n        ]\n      }\n    },\n    {\n      \"$project\": {\n        \"_id\": 0,\n        \"currentStock\": {\n          \"$ifNull\": [\n            { \"$arrayElemAt\": [\"$currentStock.qty\", 0] },\n            0\n          ]\n        },\n        \"firstTx\": { \"$arrayElemAt\": [\"$firstTx\", 0] },\n        \"lastTx\": { \"$arrayElemAt\": [\"$lastTx\", 0] },\n        \"lastReceipt\": { \"$arrayElemAt\": [\"$lastReceipt\", 0] },\n        \"lastIssue\": { \"$arrayElemAt\": [\"$lastIssue\", 0] }\n      }\n    }\n  ],\n  \"cursor\": { \"batchSize\": 100 }\n}"
+        },
+        "collection": {
+          "data": "Invent_Transactions"
+        },
+        "command": {
+          "data": "RAW"
+        },
+        "count": {
+          "query": {
+            "data": ""
+          }
+        },
+        "delete": {
+          "limit": {
+            "data": "SINGLE"
+          },
+          "query": {
+            "data": ""
+          }
+        },
+        "distinct": {
+          "key": {
+            "data": ""
+          },
+          "query": {
+            "data": ""
+          }
+        },
+        "find": {
+          "limit": {
+            "data": ""
+          },
+          "projection": {
+            "data": ""
+          },
+          "query": {
+            "data": ""
+          },
+          "skip": {
+            "data": ""
+          },
+          "sort": {
+            "data": ""
+          }
+        },
+        "insert": {
+          "documents": {
+            "data": ""
+          }
+        },
+        "misc": {
+          "formToNativeQuery": {
+            "data": "{\n  \"aggregate\": \"Invent_Transactions\",\n  \"pipeline\": {{ (() => {\n  const itemId = Invt_Controller.getSelectedItemId();\n  const loc = Invt_Controller.getLocationValue();\n\n  if (!itemId) return [{ $limit: 0 }];\n\n  const baseMatch = {\n    ...(loc !== \"ALL\" ? { InventLocationId: loc } : {})\n  };\n\n  return [\n    { $match: baseMatch },\n    {\n      $addFields: {\n        ItemIdStr: { $toString: \"$ItemId\" }\n      }\n    },\n    {\n      $match: {\n        ItemIdStr: itemId\n      }\n    },\n    {\n      $facet: {\n        currentStock: [\n          {\n            $group: {\n              _id: null,\n              qty: { $sum: \"$Qty\" }\n            }\n          }\n        ],\n        firstTx: [\n          { $sort: { TxDateTime: 1, _id: 1 } },\n          { $limit: 1 },\n          {\n            $project: {\n              _id: 0,\n              TxDateTime: 1,\n              TxType: 1,\n              Qty: 1,\n              RefId: 1,\n              RefType: 1,\n              GroupId: 1,\n              InventLocationId: 1\n            }\n          }\n        ],\n        lastTx: [\n          { $sort: { TxDateTime: -1, _id: -1 } },\n          { $limit: 1 },\n          {\n            $project: {\n              _id: 0,\n              TxDateTime: 1,\n              TxType: 1,\n              Qty: 1,\n              RefId: 1,\n              RefType: 1,\n              GroupId: 1,\n              InventLocationId: 1\n            }\n          }\n        ],\n        lastReceipt: [\n          { $match: { Qty: { $gt: 0 } } },\n          { $sort: { TxDateTime: -1, _id: -1 } },\n          { $limit: 1 },\n          {\n            $project: {\n              _id: 0,\n              TxDateTime: 1,\n              TxType: 1,\n              Qty: 1,\n              RefId: 1,\n              RefType: 1,\n              GroupId: 1,\n              InventLocationId: 1\n            }\n          }\n        ],\n        lastIssue: [\n          { $match: { Qty: { $lt: 0 } } },\n          { $sort: { TxDateTime: -1, _id: -1 } },\n          { $limit: 1 },\n          {\n            $project: {\n              _id: 0,\n              TxDateTime: 1,\n              TxType: 1,\n              Qty: 1,\n              RefId: 1,\n              RefType: 1,\n              GroupId: 1,\n              InventLocationId: 1\n            }\n          }\n        ]\n      }\n    },\n    {\n      $project: {\n        _id: 0,\n        currentStock: { $ifNull: [{ $first: \"$currentStock.qty\" }, 0] },\n        firstTx: { $first: \"$firstTx\" },\n        lastTx: { $first: \"$lastTx\" },\n        lastReceipt: { $first: \"$lastReceipt\" },\n        lastIssue: { $first: \"$lastIssue\" }\n      }\n    }\n  ];\n})() }},\n  \"cursor\": {}\n}\n",
+            "status": "SUCCESS"
+          }
+        },
+        "smartSubstitution": {
+          "data": true
+        },
+        "updateMany": {
+          "limit": {
+            "data": "SINGLE"
+          },
+          "query": {
+            "data": ""
+          },
+          "update": {
+            "data": ""
+          }
+        }
+      },
+      "paginationType": "NONE",
+      "timeoutInMillisecond": 10000
+    },
+    "confirmBeforeExecute": false,
+    "datasource": {
+      "id": "UltiAppDB",
+      "isAutoGenerated": false,
+      "name": "UltiAppDB",
+      "pluginId": "mongo-plugin"
+    },
+    "dynamicBindingPathList": [
+      {
+        "key": "formData.aggregate.arrayPipelines.data"
+      },
+      {
+        "key": "formData.body.data"
+      }
+    ],
+    "name": "Invt_Q_StockSummary",
+    "pageId": "Artikelen",
+    "runBehaviour": "AUTOMATIC",
+    "userSetOnLoad": false
+  }
+}

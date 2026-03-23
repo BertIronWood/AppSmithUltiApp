@@ -1,0 +1,79 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 7,
+  "boxShadow": "none",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \n  PurchFunctions.isCreateMode()\n    ? ((Invent_Locations_FindAll.data || []).find(l => l.IsActive !== false)?.InventLocationId || \"\")\n    : (Purch_Table.selectedRow?.DeliveryInventLocationId || \"\")\n))(PO_Location_Sel.options, PO_Location_Sel.serverSideFiltering) }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "defaultOptionValue"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "onOptionChange"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onOptionChange"
+    },
+    {
+      "key": "onDropdownOpen"
+    }
+  ],
+  "isDisabled": false,
+  "isFilterable": true,
+  "isLoading": false,
+  "isRequired": true,
+  "isVisible": true,
+  "key": "2q2p0ofl9g",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelText": "Ontvangstlocatie\n",
+  "labelTextSize": "0.875rem",
+  "labelWidth": 5,
+  "leftColumn": 0,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 11,
+  "mobileLeftColumn": 4,
+  "mobileRightColumn": 24,
+  "mobileTopRow": 4,
+  "needsErrorInfo": false,
+  "onDropdownOpen": "",
+  "onOptionChange": "{{ PurchFunctions.autofillAddressFromLocation() }}",
+  "optionLabel": "label",
+  "optionValue": "value",
+  "originalBottomRow": 37,
+  "originalTopRow": 30,
+  "parentColumnSpace": 6.907958984375,
+  "parentId": "5zg9kq4nk9",
+  "parentRowSpace": 10,
+  "placeholderText": "Select option",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "serverSideFiltering": false,
+  "sourceData": "{{\n  (Invent_Locations_FindAll.data || [])\n    .filter(l => l.IsActive !== false)\n    .map(l => ({\n      label: `${l.InventLocationId} — ${l.Name || \"\"}`.trim(),\n      value: l.InventLocationId\n    }))\n}}\n",
+  "topRow": 0,
+  "type": "SELECT_WIDGET",
+  "version": 1,
+  "widgetId": "xb8mbc1o0g",
+  "widgetName": "PO_Location_Sel"
+}

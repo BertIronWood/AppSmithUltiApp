@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_dbec0266-00d0-4471-99db-f448fab33257",
+  "id": "Voorraadbeheer_PurchReceiptsCharts",
+  "unpublishedCollection": {
+    "name": "PurchReceiptsCharts",
+    "pageId": "Voorraadbeheer",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

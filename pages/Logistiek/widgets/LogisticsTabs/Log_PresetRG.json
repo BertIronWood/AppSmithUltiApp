@@ -1,0 +1,75 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "alignment": "left",
+  "animateLoading": true,
+  "bottomRow": 7,
+  "boxShadow": "none",
+  "defaultOptionValue": "ALL_TIME",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    }
+  ],
+  "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicPropertyPathList": [
+    {
+      "key": "onSelectionChange"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onSelectionChange"
+    }
+  ],
+  "flexVerticalAlignment": "start",
+  "isDisabled": false,
+  "isInline": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "tnj9rjdcnl",
+  "label": "Bereik in tijd",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelTextSize": "0.875rem",
+  "labelWidth": 5,
+  "leftColumn": 32,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "mobileBottomRow": 7,
+  "mobileLeftColumn": 43,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 1,
+  "needsErrorInfo": false,
+  "onSelectionChange": "{{\n(() => {\n  LogistiekEngine.setPreset(Log_PresetRG.selectedOptionValue);\n  return LogistiekEngine.refreshFeed();\n})()\n}}",
+  "options": [
+    {
+      "label": "Vandaag",
+      "value": "TODAY"
+    },
+    {
+      "label": "48u",
+      "value": "LAST_48H"
+    },
+    {
+      "label": "7d",
+      "value": "LAST_7D"
+    },
+    {
+      "label": "Alle",
+      "value": "ALL_TIME"
+    }
+  ],
+  "originalBottomRow": 7,
+  "originalTopRow": 1,
+  "parentColumnSpace": 30.125,
+  "parentId": "x12fnh251t",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "rightColumn": 45,
+  "topRow": 1,
+  "type": "RADIO_GROUP_WIDGET",
+  "version": 1,
+  "widgetId": "bgtostbqv9",
+  "widgetName": "Log_PresetRG"
+}

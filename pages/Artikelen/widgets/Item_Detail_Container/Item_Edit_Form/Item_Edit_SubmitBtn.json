@@ -1,0 +1,64 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 32,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": true,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "text"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{ !ItemDetail.isDirty() }}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "8258tvsn7r",
+  "leftColumn": 53,
+  "minWidth": 120,
+  "mobileBottomRow": 37,
+  "mobileLeftColumn": 46,
+  "mobileRightColumn": 62,
+  "mobileTopRow": 33,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    try {\n      const isCreate = ItemDetail.isCreateMode();\n\n      // 1) Payload bouwen\n      const payload = isCreate\n        ? ItemDetail.buildInsertFromForm()\n        : ItemDetail.buildUpdatePayload();\n\n      const base = isCreate ? payload : (payload.$set || {});\n\n      // 2) Basisvelden\n      let   skuKey = (base.sku  || \"\").trim();\n      const name   = (base.name || \"\").trim();\n      const type   = base.type;\n\n      // 3) UOM (terug basic)\n      const uom = (base.uom || \"\").trim();\n\n      // 4) Validatie\n      if (!name || !type || !uom) {\n        showAlert(\"Naam, type en eenheid zijn verplicht.\", \"error\");\n        return;\n      }\n\n      // 5) CREATE: nummerreeks + unieke SKU\n      if (isCreate) {\n        let reserved;\n        try {\n          reserved = await SeriesFunctions.reserveNext(type);\n        } catch (e) {\n          // reserveNext toont zelf al een foutmelding\n          return;\n        }\n\n        // SKU policy: PALLET kan override, andere types altijd reeks\n        if (type !== \"PALLET\" || !skuKey) {\n          skuKey = reserved.sku;\n          payload.sku = skuKey;\n          Inp_Edit_Sku.setValue(skuKey);\n        } else {\n          payload.sku = skuKey;\n        }\n\n        // Uniekheidscheck op SKU (create)\n        const res = await Items_CheckSku.run({ sku: skuKey });\n        const arr = res || Items_CheckSku.data || [];\n        if (arr.length > 0) {\n          showAlert(`Artikelnummer ${skuKey} bestaat al. Kies een andere.`, \"error\");\n          return;\n        }\n      }\n\n      // 6) INSERT\n      if (isCreate) {\n        const res = await Item_Insert.run({ docs: [payload] });\n        const n = res?.insertedCount ?? res?.n ?? 0;\n        if (n < 1) {\n          showAlert(\"Artikel niet aangemaakt.\", \"warning\");\n          return;\n        }\n        showAlert(\"Artikel aangemaakt.\", \"success\");\n      }\n\n      // 7) UPDATE\n      else {\n        const idKey = ItemDetail.state._id;\n\n        // Duplicate check SKU in edit-mode\n        if (skuKey && idKey) {\n          const dupRes = await Items_CheckSku_Edit.run({\n            sku: skuKey,\n            currentId: idKey\n          });\n          const dupArr = dupRes || Items_CheckSku_Edit.data || [];\n          if (dupArr.length > 0) {\n            showAlert(\n              `Artikelnummer ${skuKey} bestaat al bij een ander artikel.`,\n              \"error\"\n            );\n            return;\n          }\n        }\n\n        const query = { _id: { \"$oid\": idKey } };\n        const res = await Item_Update.run({ query, update: payload });\n        const n = res?.modifiedCount ?? res?.nModified ?? 0;\n\n        if (n < 1) showAlert(\"Geen wijzigingen doorgevoerd.\", \"warning\");\n        else showAlert(\"Artikel bijgewerkt.\", \"success\");\n      }\n\n      // 8) Reload + nummerreeks refresh\n      await Items_Find.run();\n      await NS_List_Simple.run();\n\n      // 9) Rij opnieuw selecteren\n      const rows = Items_Find.data || [];\n      let targetIndex = -1;\n\n      if (isCreate && skuKey) {\n        targetIndex = rows.findIndex(r => (r.sku || \"\").trim() === skuKey);\n      } else if (!isCreate && ItemDetail.state._id) {\n        const idKey = ItemDetail.state._id;\n        targetIndex = rows.findIndex(\n          r => (r._id?.$oid || r._id) === idKey\n        );\n      }\n\n      if (targetIndex >= 0) {\n        Items_Table.setSelectedRowIndex(targetIndex);\n        ItemDetail.loadFromSelected();\n      }\n\n    } catch (e) {\n      showAlert(e?.message || \"Fout bij opslaan.\", \"error\");\n    }\n  })()\n}}\n",
+  "originalBottomRow": 32,
+  "originalTopRow": 28,
+  "parentId": "2fz9834ecd",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": true,
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "text": "{{ ItemDetail.isCreateMode() ? \"Aanmaken\" : \"Opslaan\" }}",
+  "topRow": 28,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "1wmh9lsy4g",
+  "widgetName": "Item_Edit_SubmitBtn"
+}

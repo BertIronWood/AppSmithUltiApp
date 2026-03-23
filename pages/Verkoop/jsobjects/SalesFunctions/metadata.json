@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_15553fd9-807b-4dbb-8155-b3a01b9a2dd6",
+  "id": "Verkoop_SalesFunctions",
+  "unpublishedCollection": {
+    "name": "SalesFunctions",
+    "pageId": "Verkoop",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  mode: \"idle\",\n  _id: null,\n  salesId: null\n}"
+      }
+    ]
+  }
+}

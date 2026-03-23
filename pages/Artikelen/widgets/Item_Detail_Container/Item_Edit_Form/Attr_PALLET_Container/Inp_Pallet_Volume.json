@@ -1,0 +1,66 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "autoFocus": false,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 14,
+  "boxShadow": "none",
+  "defaultText": "{{\n  // Probeer eerst live volume te berekenen\n  (() => {\n    const v = ItemDetail.computePalletVolume();\n    if (v !== null && !Number.isNaN(v)) {\n      return v;          // desnoods nog .toFixed(3)\n    }\n\n    // Geen volledige dimensies → fallback:\n    // - create: leeg\n    // - edit: waarde uit geselecteerde rij\n    return ItemDetail.isCreateMode()\n      ? \"\"\n      : (Items_Table.selectedRow.attributes?.volume ?? \"\");\n  })()\n}}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "defaultText"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onTextChanged"
+    }
+  ],
+  "iconAlign": "left",
+  "inputType": "NUMBER",
+  "isDisabled": true,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "4o7ffwdrh7",
+  "label": "Volume (m3)",
+  "labelAlignment": "left",
+  "labelPosition": "Left",
+  "labelStyle": "",
+  "labelTextSize": "0.875rem",
+  "labelWidth": "10",
+  "leftColumn": 28,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 8,
+  "mobileLeftColumn": 2,
+  "mobileRightColumn": 22,
+  "mobileTopRow": 1,
+  "needsErrorInfo": false,
+  "onTextChanged": "",
+  "originalBottomRow": 14,
+  "originalTopRow": 10,
+  "parentColumnSpace": 9.906158447265625,
+  "parentId": "myzeh7ma13",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "resetOnSubmit": true,
+  "responsiveBehavior": "fill",
+  "rightColumn": 54,
+  "shouldAllowAutofill": false,
+  "showStepArrows": false,
+  "topRow": 10,
+  "type": "INPUT_WIDGET_V2",
+  "version": 2,
+  "widgetId": "muujq3qpbs",
+  "widgetName": "Inp_Pallet_Volume"
+}

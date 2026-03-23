@@ -1,0 +1,53 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 22,
+  "boxShadow": "none",
+  "buttonColor": "#b91c1c",
+  "buttonStyle": "PRIMARY_BUTTON",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "2yk18szplh",
+  "leftColumn": 42,
+  "minWidth": 120,
+  "mobileBottomRow": 22,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 18,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    try {\n      const row = Sales_Table.selectedRow;\n      const id = row?._id?.$oid || row?._id;\n\n      if (!id) {\n        showAlert(\"Geen verkooporder geselecteerd.\", \"warning\");\n        return;\n      }\n\n      // guard: geen lijnen toelaten\n      const lines = SalesLine_FindBySalesId.data || [];\n      if (lines.length > 0) {\n        showAlert(\"Dit verkooporder bevat regels. Verwijder eerst de regels.\", \"warning\");\n        return;\n      }\n\n      await SalesTable_Delete.run({ id });\n      await SalesTable_Find.run();\n\n      // state + form reset zodat je niet op een spookrecord blijft\n      SalesFunctions.state = { mode: \"idle\", _id: null, salesId: null };\n      SalesFunctions.resetForm?.();\n\n      showAlert(\"Verkooporder verwijderd.\", \"success\");\n      closeModal(ST_Delete_Modal.name);\n    } catch (e) {\n      showAlert(\n        SalesTable_Delete.responseMeta?.message || e?.message || \"Verwijderen van verkooporder gefaald.\",\n        \"error\"\n      );\n    }\n  })()\n}}",
+  "originalBottomRow": 22,
+  "originalTopRow": 18,
+  "parentId": "bn0zu1iu7b",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Verwijderen",
+  "topRow": 18,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "pci8iz86g7",
+  "widgetName": "ST_Delete_Btn"
+}

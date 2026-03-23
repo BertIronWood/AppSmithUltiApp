@@ -1,0 +1,53 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 12,
+  "dynamicBindingPathList": [
+    {
+      "key": "truncateButtonColor"
+    },
+    {
+      "key": "fontFamily"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "text"
+    }
+  ],
+  "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicTriggerPathList": [],
+  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+  "fontSize": "0.875rem",
+  "fontStyle": "BOLD",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "d6ue47lqe5",
+  "leftColumn": 1,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 8,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 37,
+  "mobileTopRow": 4,
+  "needsErrorInfo": false,
+  "originalBottomRow": 12,
+  "originalTopRow": 8,
+  "overflow": "NONE",
+  "parentId": "holiz2y4au",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 63,
+  "shouldTruncate": false,
+  "text": "{{\n(() => {\n  const d = InvtWh_Q_ConsumedPeriod.data?.[0];\n  if (!d) return \"\";\n\n  const total = Number(d.totalConsumed || 0);\n  const days = InvtWh_Controller.getPeriodValue() === \"90D\" ? 90 :\n               InvtWh_Controller.getPeriodValue() === \"30D\" ? 30 :\n               InvtWh_Controller.getPeriodValue() === \"7D\" ? 7 : null;\n\n  if (!days) return InvtWh_Period_Sel.selectedOptionLabel;\n\n  const avg = total / days;\n\n  return `${InvtWh_Period_Sel.selectedOptionLabel} • ${avg.toLocaleString(\"nl-BE\",{maximumFractionDigits:1})} / dag`;\n})()\n}}",
+  "textAlign": "LEFT",
+  "textColor": "#231F20",
+  "topRow": 8,
+  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "type": "TEXT_WIDGET",
+  "version": 1,
+  "widgetId": "z0ewyrt6m6",
+  "widgetName": "Text4Copy1CopyCopyCopyCopy"
+}

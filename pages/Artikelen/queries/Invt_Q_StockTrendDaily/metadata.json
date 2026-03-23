@@ -1,0 +1,114 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_2895a058-5b52-4fca-adf3-71c3924593f8",
+  "id": "Artikelen_Invt_Q_StockTrendDaily",
+  "pluginId": "mongo-plugin",
+  "pluginType": "DB",
+  "unpublishedAction": {
+    "actionConfiguration": {
+      "encodeParamsToggle": true,
+      "formData": {
+        "aggregate": {
+          "arrayPipelines": {
+            "data": "{{ (() => {\n  const itemId = Invt_Controller.getSelectedItemId();\n  const loc = Invt_Controller.getLocationValue();\n  const startIso = Invt_Controller.getPeriodStartIso();\n\n  if (!itemId) return [{ $limit: 0 }];\n\n  const match = {\n    ItemId: itemId,\n    ...(loc !== \"ALL\" ? { InventLocationId: loc } : {})\n  };\n\n  const pipeline = [\n    { $match: match },\n    {\n      $addFields: {\n        txDateObj: { $dateFromString: { dateString: \"$TxDateTime\" } },\n        txDay: { $substr: [\"$TxDateTime\", 0, 10] }\n      }\n    },\n    {\n      $group: {\n        _id: \"$txDay\",\n        day: { $first: \"$txDay\" },\n        dayDate: { $min: \"$txDateObj\" },\n        netQty: { $sum: \"$Qty\" },\n        inQty: {\n          $sum: {\n            $cond: [{ $gt: [\"$Qty\", 0] }, \"$Qty\", 0]\n          }\n        },\n        outQty: {\n          $sum: {\n            $cond: [{ $lt: [\"$Qty\", 0] }, { $abs: \"$Qty\" }, 0]\n          }\n        }\n      }\n    },\n    { $sort: { dayDate: 1, _id: 1 } },\n    {\n      $setWindowFields: {\n        sortBy: { dayDate: 1, _id: 1 },\n        output: {\n          closingStock: {\n            $sum: \"$netQty\",\n            window: { documents: [\"unbounded\", \"current\"] }\n          }\n        }\n      }\n    }\n  ];\n\n  if (startIso) {\n    pipeline.push({\n      $match: {\n        dayDate: { $gte: new Date(startIso) }\n      }\n    });\n  }\n\n  pipeline.push({\n    $project: {\n      _id: 0,\n      day: 1,\n      dayDate: 1,\n      netQty: 1,\n      inQty: 1,\n      outQty: 1,\n      closingStock: 1\n    }\n  });\n\n  return pipeline;\n})() }}"
+          },
+          "limit": {
+            "data": "10000"
+          }
+        },
+        "body": {
+          "data": "{\n  \"aggregate\": \"Invent_Transactions\",\n  \"pipeline\": [\n    {\n      \"$match\": {\n        \"$expr\": {\n          \"$and\": [\n            {\n              \"$or\": [\n                { \"$eq\": [\"{{ this.params.location }}\", \"ALL\"] },\n                { \"$eq\": [\"$InventLocationId\", \"{{ this.params.location }}\"] }\n              ]\n            },\n            {\n              \"$eq\": [\n                { \"$toString\": \"$ItemId\" },\n                \"{{ this.params.itemId }}\"\n              ]\n            },\n            {\n              \"$or\": [\n                { \"$eq\": [\"{{ this.params.startIso }}\", null] },\n                { \"$gte\": [\"$TxDateTime\", \"{{ this.params.startIso }}\"] }\n              ]\n            }\n          ]\n        }\n      }\n    },\n    {\n      \"$addFields\": {\n        \"txDay\": { \"$substr\": [\"$TxDateTime\", 0, 10] }\n      }\n    },\n    {\n      \"$group\": {\n        \"_id\": \"$txDay\",\n        \"day\": { \"$first\": \"$txDay\" },\n        \"netQty\": { \"$sum\": \"$Qty\" },\n        \"inQty\": {\n          \"$sum\": {\n            \"$cond\": [\n              { \"$gt\": [\"$Qty\", 0] },\n              \"$Qty\",\n              0\n            ]\n          }\n        },\n        \"outQty\": {\n          \"$sum\": {\n            \"$cond\": [\n              { \"$lt\": [\"$Qty\", 0] },\n              { \"$abs\": \"$Qty\" },\n              0\n            ]\n          }\n        }\n      }\n    },\n    { \"$sort\": { \"day\": 1 } },\n    {\n      \"$project\": {\n        \"_id\": 0,\n        \"day\": 1,\n        \"netQty\": 1,\n        \"inQty\": 1,\n        \"outQty\": 1\n      }\n    }\n  ],\n  \"cursor\": { \"batchSize\": 1000 }\n}"
+        },
+        "collection": {
+          "data": "Invent_Transactions"
+        },
+        "command": {
+          "data": "RAW"
+        },
+        "count": {
+          "query": {
+            "data": ""
+          }
+        },
+        "delete": {
+          "limit": {
+            "data": "SINGLE"
+          },
+          "query": {
+            "data": ""
+          }
+        },
+        "distinct": {
+          "key": {
+            "data": ""
+          },
+          "query": {
+            "data": ""
+          }
+        },
+        "find": {
+          "limit": {
+            "data": ""
+          },
+          "projection": {
+            "data": ""
+          },
+          "query": {
+            "data": ""
+          },
+          "skip": {
+            "data": ""
+          },
+          "sort": {
+            "data": ""
+          }
+        },
+        "insert": {
+          "documents": {
+            "data": ""
+          }
+        },
+        "misc": {
+          "formToNativeQuery": {
+            "data": "{\n  \"aggregate\": \"Invent_Transactions\",\n  \"pipeline\": {{ (() => {\n  const itemId = Invt_Controller.getSelectedItemId();\n  const loc = Invt_Controller.getLocationValue();\n  const startIso = Invt_Controller.getPeriodStartIso();\n\n  if (!itemId) return [{ $limit: 0 }];\n\n  const match = {\n    ItemId: itemId,\n    ...(loc !== \"ALL\" ? { InventLocationId: loc } : {})\n  };\n\n  const pipeline = [\n    { $match: match },\n    {\n      $addFields: {\n        txDateObj: { $dateFromString: { dateString: \"$TxDateTime\" } },\n        txDay: { $substr: [\"$TxDateTime\", 0, 10] }\n      }\n    },\n    {\n      $group: {\n        _id: \"$txDay\",\n        day: { $first: \"$txDay\" },\n        dayDate: { $min: \"$txDateObj\" },\n        netQty: { $sum: \"$Qty\" },\n        inQty: {\n          $sum: {\n            $cond: [{ $gt: [\"$Qty\", 0] }, \"$Qty\", 0]\n          }\n        },\n        outQty: {\n          $sum: {\n            $cond: [{ $lt: [\"$Qty\", 0] }, { $abs: \"$Qty\" }, 0]\n          }\n        }\n      }\n    },\n    { $sort: { dayDate: 1, _id: 1 } },\n    {\n      $setWindowFields: {\n        sortBy: { dayDate: 1, _id: 1 },\n        output: {\n          closingStock: {\n            $sum: \"$netQty\",\n            window: { documents: [\"unbounded\", \"current\"] }\n          }\n        }\n      }\n    }\n  ];\n\n  if (startIso) {\n    pipeline.push({\n      $match: {\n        dayDate: { $gte: new Date(startIso) }\n      }\n    });\n  }\n\n  pipeline.push({\n    $project: {\n      _id: 0,\n      day: 1,\n      dayDate: 1,\n      netQty: 1,\n      inQty: 1,\n      outQty: 1,\n      closingStock: 1\n    }\n  });\n\n  return pipeline;\n})() }},\n  \"cursor\": {}\n}\n",
+            "status": "SUCCESS"
+          }
+        },
+        "smartSubstitution": {
+          "data": true
+        },
+        "updateMany": {
+          "limit": {
+            "data": "SINGLE"
+          },
+          "query": {
+            "data": ""
+          },
+          "update": {
+            "data": ""
+          }
+        }
+      },
+      "paginationType": "NONE",
+      "timeoutInMillisecond": 10000
+    },
+    "confirmBeforeExecute": false,
+    "datasource": {
+      "id": "UltiAppDB",
+      "isAutoGenerated": false,
+      "name": "UltiAppDB",
+      "pluginId": "mongo-plugin"
+    },
+    "dynamicBindingPathList": [
+      {
+        "key": "formData.aggregate.arrayPipelines.data"
+      },
+      {
+        "key": "formData.body.data"
+      }
+    ],
+    "name": "Invt_Q_StockTrendDaily",
+    "pageId": "Artikelen",
+    "runBehaviour": "MANUAL",
+    "userSetOnLoad": false
+  }
+}

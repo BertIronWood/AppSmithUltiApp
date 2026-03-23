@@ -1,0 +1,124 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "allowScroll": false,
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 91,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "chartData": {
+    "707001xhjx": {
+      "data": [
+        {
+          "x": "Product1",
+          "y": 20000
+        },
+        {
+          "x": "Product2",
+          "y": 22000
+        },
+        {
+          "x": "Product3",
+          "y": 32000
+        }
+      ],
+      "seriesName": "2023"
+    }
+  },
+  "chartName": "Dagelijks verbruik",
+  "chartType": "CUSTOM_ECHART",
+  "customEChartConfig": "{{ ((chartType) => ( \n(() => {\n  const rows = Invt_Q_ConsumptionDaily.data || [];\n\n  return {\n    tooltip: {\n      trigger: \"axis\"\n    },\n    legend: {\n      top: 0,\n      data: [\"Productie\", \"Verkoop\", \"Correctie\", \"Totaal\"]\n    },\n    grid: {\n      left: 50,\n      right: 20,\n      top: 40,\n      bottom: 40\n    },\n    xAxis: {\n      type: \"category\",\n      data: rows.map(r => Invt_Controller.formatDateLoose(r.day))\n    },\n    yAxis: {\n      type: \"value\",\n      name: Invt_Controller.getSelectedUomLabel()\n    },\n    series: [\n      {\n        name: \"Productie\",\n        type: \"bar\",\n        stack: \"consume\",\n        emphasis: { focus: \"series\" },\n        data: rows.map(r => Number(r.prodConsume || 0))\n      },\n      {\n        name: \"Verkoop\",\n        type: \"bar\",\n        stack: \"consume\",\n        emphasis: { focus: \"series\" },\n        data: rows.map(r => Number(r.salesConsume || 0))\n      },\n      {\n        name: \"Correctie\",\n        type: \"bar\",\n        stack: \"consume\",\n        emphasis: { focus: \"series\" },\n        data: rows.map(r => Number(r.mutationConsume || 0))\n      },\n      {\n        name: \"Totaal\",\n        type: \"line\",\n        smooth: true,\n        data: rows.map(r => Number(r.totalConsume || 0))\n      }\n    ]\n  };\n})()\n))(Invt_Ovw_ConsDailyChart.chartType) }}",
+  "customFusionChartConfig": {
+    "dataSource": {
+      "chart": {
+        "alignCaptionWithCanvas": 1,
+        "canvasPadding": "0",
+        "caption": "Sales Report",
+        "captionAlignment": "center",
+        "captionFontColor": "#231F20",
+        "captionFontSize": "24",
+        "captionPadding": "20",
+        "chartBottomMargin": "10",
+        "chartLeftMargin": "20",
+        "chartRightMargin": "40",
+        "chartTopMargin": "10",
+        "labelFontColor": "#716e6e",
+        "labelFontSize": "12",
+        "legendIconAlpha": "100",
+        "legendIconBgAlpha": "100",
+        "legendIconSides": "4",
+        "legendPosition": "top",
+        "theme": "fusion",
+        "xAxisName": "Product Line",
+        "xAxisNameFontColor": "#716e6e",
+        "xAxisNameFontSize": "14",
+        "yAxisName": "Revenue($)",
+        "yAxisNameFontColor": "#716e6e",
+        "yAxisNameFontSize": "14",
+        "yAxisValueFontColor": "#716e6e",
+        "yAxisValueFontSize": "12"
+      },
+      "data": [
+        {
+          "label": "Product1",
+          "value": 20000
+        },
+        {
+          "label": "Product2",
+          "value": 22000
+        },
+        {
+          "label": "Product3",
+          "value": 32000
+        }
+      ]
+    },
+    "type": "column2d"
+  },
+  "dynamicBindingPathList": [
+    {
+      "key": "customEChartConfig"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "fontFamily"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "hadzokxrgd",
+  "labelOrientation": "auto",
+  "leftColumn": 0,
+  "minWidth": 450,
+  "mobileBottomRow": 80,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 24,
+  "mobileTopRow": 48,
+  "needsErrorInfo": true,
+  "originalBottomRow": 91,
+  "originalTopRow": 59,
+  "parentColumnSpace": 15.597076416015625,
+  "parentId": "ftpmdlnvax",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "showDataPointLabel": false,
+  "topRow": 59,
+  "type": "CHART_WIDGET",
+  "version": 1,
+  "widgetId": "ctmxch5lu2",
+  "widgetName": "Invt_Ovw_ConsDailyChart",
+  "xAxisName": "Product Line",
+  "yAxisName": "Revenue($)"
+}

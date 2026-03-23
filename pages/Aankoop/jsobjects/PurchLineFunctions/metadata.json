@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_6ac56150-9efe-48ee-bf34-88ecd9349a64",
+  "id": "Aankoop_PurchLineFunctions",
+  "unpublishedCollection": {
+    "name": "PurchLineFunctions",
+    "pageId": "Aankoop",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  syncing: false\n}"
+      }
+    ]
+  }
+}

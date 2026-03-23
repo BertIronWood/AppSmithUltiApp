@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_5ed431bd-0f61-4b44-8952-7af860fe9823",
+  "id": "Artikelen_BomDetail",
+  "unpublishedCollection": {
+    "name": "BomDetail",
+    "pageId": "Artikelen",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  _id: null\n}"
+      }
+    ]
+  }
+}

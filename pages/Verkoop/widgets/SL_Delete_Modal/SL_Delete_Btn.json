@@ -1,0 +1,53 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 22,
+  "boxShadow": "none",
+  "buttonColor": "#b91c1c",
+  "buttonStyle": "PRIMARY_BUTTON",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "2yk18szplh",
+  "leftColumn": 42,
+  "minWidth": 120,
+  "mobileBottomRow": 22,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 18,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    try {\n      const row = SalesLine_Table.selectedRow;\n      const id = row?._id?.$oid || row?._id;\n\n      if (!id) {\n        showAlert(\"Geen verkoopregel geselecteerd.\", \"warning\");\n        return;\n      }\n\n      // guard: als er al geleverd is (QtyReceived), niet verwijderen\n      if (Number(row.QtyReceived || 0) > 0) {\n        showAlert(\"Deze regel heeft reeds leveringen en kan niet verwijderd worden.\", \"warning\");\n        return;\n      }\n\n      await SalesLine_Delete.run({ id });\n\n      // reload lines voor current SalesId\n      if (SalesFunctions.isEditMode()) {\n        await SalesLine_FindBySalesId.run({ SalesId: SalesFunctions.state.salesId });\n      } else {\n        await SalesLine_FindBySalesId.run({ SalesId: \"__none__\" });\n      }\n\n      // header totals updaten + reselect\n      await SalesFunctions.recalcAndSaveTotals();\n\n      showAlert(\"Verkoopregel verwijderd.\", \"success\");\n      closeModal(SL_Delete_Modal.name);\n    } catch (e) {\n      showAlert(\n        SalesLine_Delete.responseMeta?.message || e?.message || \"Verwijderen van regel gefaald.\",\n        \"error\"\n      );\n    }\n  })()\n}}",
+  "originalBottomRow": 22,
+  "originalTopRow": 18,
+  "parentId": "w15bvvmp7y",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Verwijderen",
+  "topRow": 18,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "mk9yy5snop",
+  "widgetName": "SL_Delete_Btn"
+}

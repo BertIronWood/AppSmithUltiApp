@@ -1,0 +1,62 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 9,
+  "boxShadow": "none",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \n  (() => {\n    const row = BP_Table.selectedRow;\n    if (!row) return [];\n    return [\n      ...(row.IsCustomer    ? [\"Klanten\"]      : []),\n      ...(row.IsSupplier    ? [\"Leveranciers\"] : []),\n      ...(row.IsTransporter ? [\"Transporteur\"] : [])\n    ];\n  })()\n))(BP_PartnerType_MS.options, BP_PartnerType_MS.serverSideFiltering) }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "defaultOptionValue"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "isDisabled": false,
+  "isFilterable": false,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "y061zfr954",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelText": "Selecteer type(s)",
+  "labelTextSize": "0.875rem",
+  "labelWidth": 5,
+  "leftColumn": 37,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 9,
+  "mobileLeftColumn": 36,
+  "mobileRightColumn": 56,
+  "mobileTopRow": 2,
+  "needsErrorInfo": false,
+  "optionLabel": "name",
+  "optionValue": "code",
+  "parentColumnSpace": 12.5546875,
+  "parentId": "sxig0s2wvz",
+  "parentRowSpace": 10,
+  "placeholderText": "Select option(s)",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 60,
+  "serverSideFiltering": false,
+  "sourceData": "[\n  { \"name\": \"Klant\",        \"code\": \"Klanten\"      },\n  { \"name\": \"Leverancier\",  \"code\": \"Leveranciers\" },\n  { \"name\": \"Transporteur\", \"code\": \"Transporteur\" }\n]",
+  "topRow": 2,
+  "type": "MULTI_SELECT_WIDGET_V2",
+  "version": 1,
+  "widgetId": "hrb6oogelr",
+  "widgetName": "BP_PartnerType_MS"
+}

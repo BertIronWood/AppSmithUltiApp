@@ -1,0 +1,57 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "add",
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "88z4wlwf8y",
+  "leftColumn": 53,
+  "minWidth": 120,
+  "mobileBottomRow": 14,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 10,
+  "needsErrorInfo": false,
+  "onClick": "{{\n(async () => {\n  const rawId  = String(Items_Table.selectedRow?._id?.$oid || Items_Table.selectedRow?._id || \"\");\n  const rawSku = String(Items_Table.selectedRow?.sku || \"\");\n\n  if (rawId.length !== 24) return showAlert(\"Selecteer eerst een geldig item.\", \"warning\");\n  if (!rawSku) return showAlert(\"Raw SKU ontbreekt.\", \"warning\");\n\n  const key = `SAWLIST.${rawSku}`;\n  const prefix = `${rawSku}-ZL`;\n  const pad = 3;\n\n  // 1) load series\n  await NS_GetByKey.run({ key });\n  let s = (NS_GetByKey.data && NS_GetByKey.data[0]) ? NS_GetByKey.data[0] : null;\n\n  // 2) create series if missing\n  if (!s) {\n    await NS_InsertSeries.run({ key, prefix, pad, next: 1 });\n    await NS_GetByKey.run({ key });\n    s = (NS_GetByKey.data && NS_GetByKey.data[0]) ? NS_GetByKey.data[0] : null;\n  }\n\n  if (!s) {\n    console.log(\"NS_GetByKey.data\", NS_GetByKey.data);\n    return showAlert(\"NumberSeries niet gevonden/aangemaakt.\", \"error\");\n  }\n\n  const seq = Number(s.next || 1);\n  const SawListId = `${prefix}${String(seq).padStart(pad, \"0\")}`;\n\n  // 3) increment for next time\n  await NS_IncNext.run({ key });\n\n  // 4) insert sawlist\n  const now = new Date().toISOString();\n  await SawLists_Insert_New_RAW.run({\n    SawListId,\n    active: true,\n    note: \"\",\n    kerfMm: 3,\n    repeatQty: 1,\n    rawItemId: rawId,\n    rawSku,\n    layout: [],\n    now,\n    user: appsmith.user.email\n  });\n\n  await SawLists_FindByRawItemId_RAW.run();\n  showAlert(`Nieuwe zaaglijst: ${SawListId}`, \"success\");\n})()\n}}",
+  "parentColumnSpace": 16.162109375,
+  "parentId": "cwn56dtspy",
+  "parentRowSpace": 10,
+  "placement": "START",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Nieuwe zaaglijst",
+  "topRow": 1,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "vuvrgm9ci8",
+  "widgetName": "SawLists_New_Btn"
+}

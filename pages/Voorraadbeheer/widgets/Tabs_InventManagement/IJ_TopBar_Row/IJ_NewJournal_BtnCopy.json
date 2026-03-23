@@ -1,0 +1,51 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "folder-shared-open",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "0tpovwqx7p",
+  "leftColumn": 28,
+  "minWidth": 50,
+  "mobileBottomRow": 5,
+  "mobileLeftColumn": 43,
+  "mobileRightColumn": 47,
+  "mobileTopRow": 1,
+  "needsErrorInfo": false,
+  "onClick": "{{ InventJournalFunctions.openJournal() }}",
+  "parentColumnSpace": 12.2646484375,
+  "parentId": "oavoaxp0ky",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 30,
+  "tooltip": "Open journaal",
+  "topRow": 1,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "2gwmyu45ev",
+  "widgetName": "IJ_NewJournal_BtnCopy"
+}

@@ -1,0 +1,76 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 14,
+  "boxShadow": "none",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \n  ItemDetail.isCreateMode()\n    ? \"ovengedroogd\"\n    : (Items_Table.selectedRow.attributes.droogheid || \"\")\n))(Sel_HOUT_Droogheid.options, Sel_HOUT_Droogheid.serverSideFiltering) }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "defaultOptionValue"
+    },
+    {
+      "key": "isRequired"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "isRequired"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onOptionChange"
+    }
+  ],
+  "isDisabled": false,
+  "isFilterable": false,
+  "isLoading": false,
+  "isRequired": "{{ ItemDetail.state.type === \"HOUT\" }}",
+  "isVisible": true,
+  "key": "0aaokmxq92",
+  "labelAlignment": "left",
+  "labelPosition": "Left",
+  "labelText": "Droogheid\n",
+  "labelTextSize": "0.875rem",
+  "labelWidth": "10",
+  "leftColumn": 28,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 14,
+  "mobileLeftColumn": 27,
+  "mobileRightColumn": 47,
+  "mobileTopRow": 7,
+  "needsErrorInfo": false,
+  "onOptionChange": "",
+  "optionLabel": "label",
+  "optionValue": "value",
+  "parentColumnSpace": 9.906158447265625,
+  "parentId": "skwxhzm4sl",
+  "parentRowSpace": 10,
+  "placeholderText": "Select option",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 58,
+  "serverSideFiltering": false,
+  "sourceData": "{{ [\n  { label: \"Ovengedroogd\", value: \"ovengedroogd\" },\n  { label: \"Niet-ovengedroogd\", value: \"niet-ovengedroogd\" }\n] }}",
+  "topRow": 10,
+  "type": "SELECT_WIDGET",
+  "version": 1,
+  "widgetId": "su4r2r8yc5",
+  "widgetName": "Sel_HOUT_Droogheid"
+}

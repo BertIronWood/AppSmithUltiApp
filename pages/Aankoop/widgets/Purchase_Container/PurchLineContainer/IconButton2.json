@@ -1,0 +1,50 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 4,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "paperclip",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "ei434sju3n",
+  "leftColumn": 53,
+  "minWidth": 50,
+  "mobileBottomRow": 4,
+  "mobileLeftColumn": 51,
+  "mobileRightColumn": 55,
+  "mobileTopRow": 0,
+  "needsErrorInfo": false,
+  "onClick": "{{\nnavigateTo(\"https://1drv.ms/f/c/f773bfce05e799b7/IgCI2lh0hAJOQY68oASVfUP1Ae7qrALZHyeL2cUvcL3I734?e=VFpahu\",\n        {},\n        \"NEW_WINDOW\"\n      )\n}}\n",
+  "parentColumnSpace": 29.5,
+  "parentId": "7qxv6d1dsv",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 55,
+  "topRow": 0,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "4xfkm934x4",
+  "widgetName": "IconButton2"
+}

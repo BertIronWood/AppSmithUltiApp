@@ -1,0 +1,53 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 22,
+  "boxShadow": "none",
+  "buttonColor": "#b91c1c",
+  "buttonStyle": "PRIMARY_BUTTON",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "2yk18szplh",
+  "leftColumn": 42,
+  "minWidth": 120,
+  "mobileBottomRow": 22,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 18,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (() => {\n    const row = Purch_Table.selectedRow;\n    const id = row?._id?.$oid || row?._id;\n\n    if (!id) {\n      showAlert(\"Geen aankooporder geselecteerd.\", \"warning\");\n      return;\n    }\n\n    const lines = PurchLine_FindByPurchId.data || [];\n    if (lines.length > 0) {\n      showAlert(\"Dit aankooporder bevat regels. Verwijder eerst de regels.\", \"warning\");\n      return;\n    }\n\n    return PurchTable_Delete.run({ id })\n      .then(() => PurchTable_Find.run())\n      .then(() => {\n        // state/form resetten zodat je niet op een 'spookrecord' blijft\n        PurchFunctions.state = { mode: \"idle\", _id: null, purchId: null };\n        //PurchFunctions.resetForm?.();  // als je zoiets hebt\n        showAlert(\"Aankooporder verwijderd.\", \"success\");\n        closeModal(PT_Delete_Modal.name);\n      })\n      .catch(e =>\n        showAlert(\n          PurchTable_Delete.responseMeta?.message || e?.message || \"Verwijderen van aankooporder gefaald.\",\n          \"error\"\n        )\n      );\n  })()\n}}\n",
+  "originalBottomRow": 22,
+  "originalTopRow": 18,
+  "parentId": "bn0zu1iu7b",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Verwijderen",
+  "topRow": 18,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "pci8iz86g7",
+  "widgetName": "PT_Delete_Btn"
+}

@@ -1,0 +1,111 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_86f11040-c34b-4c0a-a9b3-a8023f79e835",
+  "id": "Productie_ProdPO_Table_Find_RAW",
+  "pluginId": "mongo-plugin",
+  "pluginType": "DB",
+  "unpublishedAction": {
+    "actionConfiguration": {
+      "encodeParamsToggle": true,
+      "formData": {
+        "aggregate": {
+          "arrayPipelines": {
+            "data": ""
+          },
+          "limit": {
+            "data": "10"
+          }
+        },
+        "body": {
+          "data": "{\n  \"aggregate\": \"Prod_ProdOrders\",\n  \"pipeline\": [\n    {\n      \"$match\": {{\n        (() => {\n          const selected = PO_StatusFilter_Multi.selectedOptionValues || [];\n          return {\n            Status: {\n              $in: selected.length ? selected : [\"Started\"]\n            }\n          };\n        })()\n      }}\n    },\n    {\n      \"$lookup\": {\n        \"from\": \"Prod_WorkOrders\",\n        \"localField\": \"WorkOrderId\",\n        \"foreignField\": \"WorkOrderId\",\n        \"as\": \"wo\"\n      }\n    },\n    { \"$unwind\": { \"path\": \"$wo\", \"preserveNullAndEmptyArrays\": true } },\n\n    {\n      \"$lookup\": {\n        \"from\": \"Prod_SawOrders\",\n        \"localField\": \"SawOrderId\",\n        \"foreignField\": \"SawOrderId\",\n        \"as\": \"so\"\n      }\n    },\n    { \"$unwind\": { \"path\": \"$so\", \"preserveNullAndEmptyArrays\": true } },\n\n    {\n      \"$addFields\": {\n        \"OrderType\": {\n          \"$switch\": {\n            \"branches\": [\n              { \"case\": { \"$ne\": [\"$WorkOrderId\", null] }, \"then\": \"WORKORDER\" },\n              { \"case\": { \"$ne\": [\"$SawOrderId\", null] }, \"then\": \"SAWORDER\" }\n            ],\n            \"default\": \"ADHOC\"\n          }\n        },\n        \"SourceOrderId\": { \"$ifNull\": [\"$WorkOrderId\", { \"$ifNull\": [\"$SawOrderId\", null] }] },\n        \"MainSku\": { \"$ifNull\": [\"$PalletSku\", { \"$ifNull\": [\"$RawSku\", \"\"] }] },\n        \"MainName\": { \"$ifNull\": [\"$PalletName\", { \"$ifNull\": [\"$SawListId\", \"\"] }] },\n\n        \"QtyPlanned\": { \"$ifNull\": [\"$wo.QtyPlanned\", { \"$ifNull\": [\"$so.QtyPlanned\", null] }] },\n        \"QtyDone\": { \"$ifNull\": [\"$QtyGood\", 0] },\n\n        \"StartedAt\": { \"$ifNull\": [\"$StartedAt\", null] },\n        \"StartedBy\": { \"$ifNull\": [\"$StartedBy\", \"\"] },\n        \"CompletedAt\": { \"$ifNull\": [\"$CompletedAt\", null] },\n        \"CompletedBy\": { \"$ifNull\": [\"$CompletedBy\", \"\"] },\n\n        \"BomLineCount\": { \"$size\": { \"$ifNull\": [\"$ProdBomLines\", []] } }\n      }\n    },\n    {\n      \"$project\": {\n        \"_id\": 1,\n        \"ProdOrderId\": 1,\n        \"Status\": 1,\n        \"InventLocationId\": 1,\n\n        \"OrderType\": 1,\n        \"SourceOrderId\": 1,\n        \"MainSku\": 1,\n        \"MainName\": 1,\n\n        \"QtyPlanned\": 1,\n        \"QtyDone\": 1,\n\n        \"StartedAt\": 1,\n        \"StartedBy\": 1,\n        \"CompletedAt\": 1,\n        \"CompletedBy\": 1,\n\n        \"BomLineCount\": 1,\n\n        \"WorkOrderId\": { \"$ifNull\": [\"$WorkOrderId\", null] },\n        \"SawOrderId\": { \"$ifNull\": [\"$SawOrderId\", null] },\n        \"SawListId\": { \"$ifNull\": [\"$SawListId\", null] }\n      }\n    },\n    { \"$sort\": { \"StartedAt\": -1 } }\n  ],\n  \"cursor\": {}\n}"
+        },
+        "collection": {
+          "data": ""
+        },
+        "command": {
+          "data": "RAW"
+        },
+        "count": {
+          "query": {
+            "data": ""
+          }
+        },
+        "delete": {
+          "limit": {
+            "data": "SINGLE"
+          },
+          "query": {
+            "data": ""
+          }
+        },
+        "distinct": {
+          "key": {
+            "data": ""
+          },
+          "query": {
+            "data": ""
+          }
+        },
+        "find": {
+          "limit": {
+            "data": ""
+          },
+          "projection": {
+            "data": ""
+          },
+          "query": {
+            "data": ""
+          },
+          "skip": {
+            "data": ""
+          },
+          "sort": {
+            "data": ""
+          }
+        },
+        "insert": {
+          "documents": {
+            "data": ""
+          }
+        },
+        "misc": {
+          "formToNativeQuery": {
+            "data": "{\n  \"find\": \"null\",\n  \"limit\": 10,\n  \"batchSize\": 10\n}\n",
+            "status": "SUCCESS"
+          }
+        },
+        "smartSubstitution": {
+          "data": true
+        },
+        "updateMany": {
+          "limit": {
+            "data": "SINGLE"
+          },
+          "query": {
+            "data": ""
+          },
+          "update": {
+            "data": ""
+          }
+        }
+      },
+      "paginationType": "NONE",
+      "timeoutInMillisecond": 10000
+    },
+    "confirmBeforeExecute": false,
+    "datasource": {
+      "id": "UltiAppDB",
+      "isAutoGenerated": false,
+      "name": "UltiAppDB",
+      "pluginId": "mongo-plugin"
+    },
+    "dynamicBindingPathList": [
+      {
+        "key": "formData.body.data"
+      }
+    ],
+    "name": "ProdPO_Table_Find_RAW",
+    "pageId": "Productie",
+    "runBehaviour": "AUTOMATIC",
+    "userSetOnLoad": false
+  }
+}

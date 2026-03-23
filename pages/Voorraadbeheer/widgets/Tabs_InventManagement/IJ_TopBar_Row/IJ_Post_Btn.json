@@ -1,0 +1,57 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "saved",
+  "isDisabled": "{{ \n  !(Invent_JournalLines_FindByJour.data || [])\n    .some(l => Number(l.DeltaQty) !== 0)\n}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "0tpovwqx7p",
+  "leftColumn": 30,
+  "minWidth": 50,
+  "mobileBottomRow": 6,
+  "mobileLeftColumn": 44,
+  "mobileRightColumn": 48,
+  "mobileTopRow": 2,
+  "needsErrorInfo": false,
+  "onClick": "{{ InventJournalFunctions.post() }}",
+  "parentColumnSpace": 25.3076171875,
+  "parentId": "oavoaxp0ky",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 32,
+  "tooltip": "Boek journaal",
+  "topRow": 1,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "nyy4nzdy8w",
+  "widgetName": "IJ_Post_Btn"
+}

@@ -1,0 +1,66 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 65,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "cube-add",
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{\n  !(\n    (SalesDeliveryFunctions.state?.corr?.lines || [])\n      .some(r => Number(r.CorrectQty || 0) !== 0)\n  )\n}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "2yk18szplh",
+  "leftColumn": 53,
+  "minWidth": 120,
+  "mobileBottomRow": 52,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 16,
+  "mobileTopRow": 48,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    await SalesDeliveryFunctions.postCorrection();\n    // enkel sluiten als er geen error was: simpele aanpak = postCorrection zet success alert,\n    // maar beter: laat postCorrection boolean returnen. Voor nu:\n    closeModal(SD_CorrectionModal.name);\n  })()\n}}\n",
+  "originalBottomRow": 65,
+  "originalTopRow": 61,
+  "parentColumnSpace": 12.72662353515625,
+  "parentId": "yjpudvrkvo",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "text": "Boeken",
+  "tooltip": "",
+  "topRow": 61,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "3up6ukbu3p",
+  "widgetName": "SD_Post_CorrBtn"
+}

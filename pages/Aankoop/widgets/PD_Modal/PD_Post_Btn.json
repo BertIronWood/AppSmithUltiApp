@@ -1,0 +1,72 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 65,
+  "boxShadow": "none",
+  "buttonColor": "{{\n  PurchDeliveryFunctions.state?._overdeliveryArmed\n    ? \"#F59E0B\"   // amber / warning\n    : \"#2563EB\"   // blauw / primary\n}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "text"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "buttonColor"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "cube-add",
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{\n  !(\n    (PurchDeliveryFunctions.state?.newLines || [])\n      .some(r => Number(r.QtyToReceive || 0) > 0)\n  )\n}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "2yk18szplh",
+  "leftColumn": 55,
+  "minWidth": 120,
+  "mobileBottomRow": 52,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 16,
+  "mobileTopRow": 48,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    const res = await PurchDeliveryFunctions.postDelivery(\n      PurchDeliveryFunctions.state?._overdeliveryArmed\n    );\n\n    if (res === \"POSTED\" || res === \"CONTEXT_INVALID\") {\n      closeModal(PD_Modal.name);\n    }\n    // CONFIRM_OVERDELIVERY -> modal blijft open (2e klik bevestigt)\n    // FIX_INPUT           -> modal blijft open (user corrigeert)\n    // ERROR               -> modal blijft open (user kan opnieuw proberen)\n  })()\n}}\n\n",
+  "originalBottomRow": 65,
+  "originalTopRow": 61,
+  "parentColumnSpace": 12.72662353515625,
+  "parentId": "zk3plzllns",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "text": "{{\n  PurchDeliveryFunctions.state?._overdeliveryArmed\n    ? \"Bevestig overlevering\"\n    : \"Boeken\"\n}}",
+  "tooltip": "",
+  "topRow": 61,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "xtcb9sdsco",
+  "widgetName": "PD_Post_Btn"
+}

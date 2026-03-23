@@ -1,0 +1,114 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_32b213b4-6b85-4b58-8dd6-a2a596dac194",
+  "id": "Artikelen_Invt_Q_ConsumptionDaily",
+  "pluginId": "mongo-plugin",
+  "pluginType": "DB",
+  "unpublishedAction": {
+    "actionConfiguration": {
+      "encodeParamsToggle": true,
+      "formData": {
+        "aggregate": {
+          "arrayPipelines": {
+            "data": "{{ (() => {\n  const itemId = Invt_Controller.getSelectedItemId();\n  const loc = Invt_Controller.getLocationValue();\n  const startIso = Invt_Controller.getPeriodStartIso();\n\n  if (!itemId) return [{ $limit: 0 }];\n\n  const match = {\n    ItemId: itemId,\n    Qty: { $lt: 0 },\n    ...(loc !== \"ALL\" ? { InventLocationId: loc } : {})\n  };\n\n  if (startIso) {\n    match.TxDateTime = { $gte: startIso };\n  }\n\n  return [\n    { $match: match },\n    {\n      $addFields: {\n        txDateObj: { $dateFromString: { dateString: \"$TxDateTime\" } },\n        txDay: { $substr: [\"$TxDateTime\", 0, 10] }\n      }\n    },\n    {\n      $group: {\n        _id: \"$txDay\",\n        day: { $first: \"$txDay\" },\n        dayDate: { $min: \"$txDateObj\" },\n\n        prodConsume: {\n          $sum: {\n            $cond: [\n              { $eq: [\"$TxType\", \"PROD_CONSUME\"] },\n              { $abs: \"$Qty\" },\n              0\n            ]\n          }\n        },\n\n        salesConsume: {\n          $sum: {\n            $cond: [\n              { $regexMatch: { input: \"$TxType\", regex: \"^SALES_\" } },\n              { $abs: \"$Qty\" },\n              0\n            ]\n          }\n        },\n\n        mutationConsume: {\n          $sum: {\n            $cond: [\n              { $eq: [\"$TxType\", \"INVENT_MUTATION\"] },\n              { $abs: \"$Qty\" },\n              0\n            ]\n          }\n        },\n\n        totalConsume: {\n          $sum: { $abs: \"$Qty\" }\n        }\n      }\n    },\n    { $sort: { dayDate: 1, _id: 1 } },\n    {\n      $project: {\n        _id: 0,\n        day: 1,\n        dayDate: 1,\n        prodConsume: 1,\n        salesConsume: 1,\n        mutationConsume: 1,\n        totalConsume: 1\n      }\n    }\n  ];\n})() }}"
+          },
+          "limit": {
+            "data": "10000"
+          }
+        },
+        "body": {
+          "data": "{\n  \"aggregate\": \"Invent_Transactions\",\n  \"pipeline\": [\n    {\n      \"$match\": {\n        \"$expr\": {\n          \"$and\": [\n            {\n              \"$or\": [\n                { \"$eq\": [\"{{ this.params.location }}\", \"ALL\"] },\n                { \"$eq\": [\"$InventLocationId\", \"{{ this.params.location }}\"] }\n              ]\n            },\n            {\n              \"$eq\": [\n                { \"$toString\": \"$ItemId\" },\n                \"{{ this.params.itemId }}\"\n              ]\n            },\n            { \"$lt\": [\"$Qty\", 0] },\n            {\n              \"$or\": [\n                { \"$eq\": [\"{{ this.params.startIso }}\", null] },\n                { \"$gte\": [\"$TxDateTime\", \"{{ this.params.startIso }}\"] }\n              ]\n            }\n          ]\n        }\n      }\n    },\n    {\n      \"$addFields\": {\n        \"txDay\": { \"$substr\": [\"$TxDateTime\", 0, 10] }\n      }\n    },\n    {\n      \"$group\": {\n        \"_id\": \"$txDay\",\n        \"day\": { \"$first\": \"$txDay\" },\n        \"prodConsume\": {\n          \"$sum\": {\n            \"$cond\": [\n              { \"$eq\": [\"$TxType\", \"PROD_CONSUME\"] },\n              { \"$abs\": \"$Qty\" },\n              0\n            ]\n          }\n        },\n        \"salesConsume\": {\n          \"$sum\": {\n            \"$cond\": [\n              {\n                \"$regexMatch\": {\n                  \"input\": \"$TxType\",\n                  \"regex\": \"^SALES_\"\n                }\n              },\n              { \"$abs\": \"$Qty\" },\n              0\n            ]\n          }\n        },\n        \"mutationConsume\": {\n          \"$sum\": {\n            \"$cond\": [\n              { \"$eq\": [\"$TxType\", \"INVENT_MUTATION\"] },\n              { \"$abs\": \"$Qty\" },\n              0\n            ]\n          }\n        },\n        \"totalConsume\": {\n          \"$sum\": { \"$abs\": \"$Qty\" }\n        }\n      }\n    },\n    { \"$sort\": { \"day\": 1 } },\n    {\n      \"$project\": {\n        \"_id\": 0,\n        \"day\": 1,\n        \"prodConsume\": 1,\n        \"salesConsume\": 1,\n        \"mutationConsume\": 1,\n        \"totalConsume\": 1\n      }\n    }\n  ],\n  \"cursor\": { \"batchSize\": 1000 }\n}"
+        },
+        "collection": {
+          "data": "Invent_Transactions"
+        },
+        "command": {
+          "data": "RAW"
+        },
+        "count": {
+          "query": {
+            "data": ""
+          }
+        },
+        "delete": {
+          "limit": {
+            "data": "SINGLE"
+          },
+          "query": {
+            "data": ""
+          }
+        },
+        "distinct": {
+          "key": {
+            "data": ""
+          },
+          "query": {
+            "data": ""
+          }
+        },
+        "find": {
+          "limit": {
+            "data": ""
+          },
+          "projection": {
+            "data": ""
+          },
+          "query": {
+            "data": ""
+          },
+          "skip": {
+            "data": ""
+          },
+          "sort": {
+            "data": ""
+          }
+        },
+        "insert": {
+          "documents": {
+            "data": ""
+          }
+        },
+        "misc": {
+          "formToNativeQuery": {
+            "data": "{\n  \"aggregate\": \"Invent_Transactions\",\n  \"pipeline\": {{ (() => {\n  const itemId = Invt_Controller.getSelectedItemId();\n  const loc = Invt_Controller.getLocationValue();\n  const startIso = Invt_Controller.getPeriodStartIso();\n\n  if (!itemId) return [{ $limit: 0 }];\n\n  const match = {\n    ItemId: itemId,\n    Qty: { $lt: 0 },\n    ...(loc !== \"ALL\" ? { InventLocationId: loc } : {})\n  };\n\n  if (startIso) {\n    match.TxDateTime = { $gte: startIso };\n  }\n\n  return [\n    { $match: match },\n    {\n      $addFields: {\n        txDateObj: { $dateFromString: { dateString: \"$TxDateTime\" } },\n        txDay: { $substr: [\"$TxDateTime\", 0, 10] }\n      }\n    },\n    {\n      $group: {\n        _id: \"$txDay\",\n        day: { $first: \"$txDay\" },\n        dayDate: { $min: \"$txDateObj\" },\n\n        prodConsume: {\n          $sum: {\n            $cond: [\n              { $eq: [\"$TxType\", \"PROD_CONSUME\"] },\n              { $abs: \"$Qty\" },\n              0\n            ]\n          }\n        },\n\n        salesConsume: {\n          $sum: {\n            $cond: [\n              { $regexMatch: { input: \"$TxType\", regex: \"^SALES_\" } },\n              { $abs: \"$Qty\" },\n              0\n            ]\n          }\n        },\n\n        mutationConsume: {\n          $sum: {\n            $cond: [\n              { $eq: [\"$TxType\", \"INVENT_MUTATION\"] },\n              { $abs: \"$Qty\" },\n              0\n            ]\n          }\n        },\n\n        totalConsume: {\n          $sum: { $abs: \"$Qty\" }\n        }\n      }\n    },\n    { $sort: { dayDate: 1, _id: 1 } },\n    {\n      $project: {\n        _id: 0,\n        day: 1,\n        dayDate: 1,\n        prodConsume: 1,\n        salesConsume: 1,\n        mutationConsume: 1,\n        totalConsume: 1\n      }\n    }\n  ];\n})() }},\n  \"cursor\": {}\n}\n",
+            "status": "SUCCESS"
+          }
+        },
+        "smartSubstitution": {
+          "data": true
+        },
+        "updateMany": {
+          "limit": {
+            "data": "SINGLE"
+          },
+          "query": {
+            "data": ""
+          },
+          "update": {
+            "data": ""
+          }
+        }
+      },
+      "paginationType": "NONE",
+      "timeoutInMillisecond": 10000
+    },
+    "confirmBeforeExecute": false,
+    "datasource": {
+      "id": "UltiAppDB",
+      "isAutoGenerated": false,
+      "name": "UltiAppDB",
+      "pluginId": "mongo-plugin"
+    },
+    "dynamicBindingPathList": [
+      {
+        "key": "formData.aggregate.arrayPipelines.data"
+      },
+      {
+        "key": "formData.body.data"
+      }
+    ],
+    "name": "Invt_Q_ConsumptionDaily",
+    "pageId": "Artikelen",
+    "runBehaviour": "AUTOMATIC",
+    "userSetOnLoad": false
+  }
+}

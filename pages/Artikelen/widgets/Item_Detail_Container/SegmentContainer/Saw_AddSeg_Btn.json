@@ -1,0 +1,65 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 6,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "insert",
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{\n!SawLists_Table.selectedRow?._id\n}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "88z4wlwf8y",
+  "leftColumn": 25,
+  "minWidth": 120,
+  "mobileBottomRow": 47,
+  "mobileLeftColumn": 20,
+  "mobileRightColumn": 36,
+  "mobileTopRow": 43,
+  "needsErrorInfo": false,
+  "onClick": "{{\n(async () => {\n  const saw = SawLists_Table.selectedRow;\n  const sawId = String(saw?._id?.$oid || saw?._id || \"\");\n  if (sawId.length !== 24) return showAlert(\"Selecteer eerst een zaaglijst.\", \"warning\");\n\n  const pickId = String(Saw_OutItem_Select.selectedOptionValue || \"\");\n  if (!pickId) return showAlert(\"Selecteer een gewenst artikel.\", \"warning\");\n\n  const pick = (Items_FindOutputsForSaw_RAW.data || [])\n    .find(it => String(it._id?.$oid || it._id) === pickId);\n  if (!pick) return showAlert(\"Gekozen artikel niet gevonden (refresh).\", \"warning\");\n\n  const rawLen = Number(Items_Table.selectedRow?.attributes?.lengte || 0);\n  if (!(rawLen > 0)) return showAlert(\"Raw lengte ontbreekt op het item.\", \"warning\");\n\n  const kerf = Number(saw?.kerfMm ?? 3);\n  const segLen = Number(pick.attributes?.lengte || 0);\n\n  if (!(segLen > 0)) return showAlert(\"Lengte ontbreekt op gekozen artikel.\", \"warning\");\n  if (!Number.isFinite(kerf) || kerf < 0) return showAlert(\"Kerf moet >= 0 zijn.\", \"warning\");\n\n  const curLayout = (saw.layout || []).map(l => ({\n    lineNo: Number(l.lineNo || 0),\n    lengthMm: Number(l.lengthMm || 0),\n    outSku: l.outSku,\n    outItemId: l.outItemId\n  }));\n\n  const pieces = curLayout.reduce((a,s) => a + Number(s.lengthMm || 0), 0);\n  const cutsAfter = curLayout.length; // na toevoegen: cuts = n\n  const requiredAfter = pieces + segLen + (cutsAfter * kerf);\n\n  if (requiredAfter > rawLen) {\n    const tekort = Math.round(requiredAfter - rawLen);\n    return showAlert(`Past niet: tekort ${tekort}mm (incl. kerf).`, \"warning\");\n  }\n\n  const nextNo = (curLayout.length ? Number(curLayout[curLayout.length - 1].lineNo || 0) : 0) + 10;\n\n  const newLayout = curLayout.concat([{\n    lineNo: nextNo,\n    outItemId: { $oid: String(pick._id?.$oid || pick._id) },\n    outSku: pick.sku,\n    lengthMm: segLen\n  }]);\n\n  // ✅ layout-only update\n  await SawLists_UpdateLayout_ById_RAW.run({ _id: sawId, layout: newLayout });\n\n  await SawLists_FindByRawItemId_RAW.run();\n  showAlert(\"Segment toegevoegd.\", \"success\");\n})()\n}}",
+  "originalBottomRow": 50,
+  "originalTopRow": 46,
+  "parentColumnSpace": 16.162109375,
+  "parentId": "wntwggimzm",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 35,
+  "text": "Voeg toe",
+  "topRow": 2,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "kw0omqw1l7",
+  "widgetName": "Saw_AddSeg_Btn"
+}

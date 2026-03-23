@@ -1,0 +1,124 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "allowScroll": false,
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 23,
+  "boxShadow": "{{appsmith.theme.boxShadow.appBoxShadow}}",
+  "chartData": {
+    "r2sprfwgc0": {
+      "data": [
+        {
+          "x": "Product1",
+          "y": 20000
+        },
+        {
+          "x": "Product2",
+          "y": 22000
+        },
+        {
+          "x": "Product3",
+          "y": 32000
+        }
+      ],
+      "seriesName": "2023"
+    }
+  },
+  "chartName": "Sales Report",
+  "chartType": "CUSTOM_ECHART",
+  "customEChartConfig": "{{ ((chartType) => ( \n(() => {\n  const rows = InvtWh_Q_TopConsumption.data || [];\n\n  const labels = rows.map(r => `${r.ItemSku || \"\"} — ${r.ItemName || \"\"}`.trim());\n  const values = rows.map(r => Number(r.consumedQty || 0));\n\n  const colors = rows.map((_, i) => {\n    if (i === 0) return \"#8FB4FF\";\n    if (i === 1) return \"#A8C5FF\";\n    if (i === 2) return \"#C1D7FF\";\n    return \"#DDE7FF\";\n  });\n\n  return {\n    animation: false,\n    backgroundColor: \"transparent\",\n    title: {\n      text: \"Top verbruikte artikels\",\n      subtext: `${InvtWh_Period_Sel.selectedOptionLabel || \"\"} • ${InvtWh_Location_Sel.selectedOptionLabel || \"\"}`,\n      left: \"center\",\n      top: 8,\n      textStyle: {\n        fontSize: 15,\n        fontWeight: 600,\n        color: \"#3C3C43\"\n      },\n      subtextStyle: {\n        fontSize: 11,\n        color: \"#6E6E73\"\n      }\n    },\n    tooltip: {\n      trigger: \"axis\",\n      axisPointer: { type: \"shadow\" }\n    },\n    grid: {\n      left: 180,\n      right: 55,\n      top: 72,\n      bottom: 28,\n      containLabel: false\n    },\n    xAxis: {\n      type: \"value\",\n      splitLine: {\n        show: true,\n        lineStyle: {\n          color: \"#EAEAEE\"\n        }\n      },\n      axisLine: { show: false },\n      axisTick: { show: false },\n      axisLabel: {\n        color: \"#6E6E73\"\n      }\n    },\n    yAxis: {\n      type: \"category\",\n      inverse: true,\n      data: labels,\n      axisLine: { show: false },\n      axisTick: { show: false },\n      axisLabel: {\n        color: \"#3C3C43\",\n        fontSize: 12,\n        margin: 10,\n        width: 165,\n        overflow: \"truncate\"\n      }\n    },\n    series: [\n      {\n        name: \"Verbruik\",\n        type: \"bar\",\n        barWidth: 12,\n        barCategoryGap: \"50%\",\n        data: values,\n        itemStyle: {\n          borderRadius: [0, 6, 6, 0]\n        },\n        label: {\n          show: true,\n          position: \"right\",\n          color: \"#3C3C43\",\n          fontSize: 11\n        }\n      }\n    ],\n    color: colors\n  };\n})()\n))(InvtWh_TopCons_Chart.chartType) }}",
+  "customFusionChartConfig": {
+    "dataSource": {
+      "chart": {
+        "alignCaptionWithCanvas": 1,
+        "canvasPadding": "0",
+        "caption": "Sales Report",
+        "captionAlignment": "center",
+        "captionFontColor": "#231F20",
+        "captionFontSize": "24",
+        "captionPadding": "20",
+        "chartBottomMargin": "10",
+        "chartLeftMargin": "20",
+        "chartRightMargin": "40",
+        "chartTopMargin": "10",
+        "labelFontColor": "#716e6e",
+        "labelFontSize": "12",
+        "legendIconAlpha": "100",
+        "legendIconBgAlpha": "100",
+        "legendIconSides": "4",
+        "legendPosition": "top",
+        "theme": "fusion",
+        "xAxisName": "Product Line",
+        "xAxisNameFontColor": "#716e6e",
+        "xAxisNameFontSize": "14",
+        "yAxisName": "Revenue($)",
+        "yAxisNameFontColor": "#716e6e",
+        "yAxisNameFontSize": "14",
+        "yAxisValueFontColor": "#716e6e",
+        "yAxisValueFontSize": "12"
+      },
+      "data": [
+        {
+          "label": "Product1",
+          "value": 20000
+        },
+        {
+          "label": "Product2",
+          "value": 22000
+        },
+        {
+          "label": "Product3",
+          "value": 32000
+        }
+      ]
+    },
+    "type": "column2d"
+  },
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "boxShadow"
+    },
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "fontFamily"
+    },
+    {
+      "key": "customEChartConfig"
+    }
+  ],
+  "dynamicTriggerPathList": [],
+  "flexVerticalAlignment": "start",
+  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "370vz9obbb",
+  "labelOrientation": "auto",
+  "leftColumn": 42,
+  "minWidth": 450,
+  "mobileBottomRow": 69,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 19,
+  "mobileTopRow": 37,
+  "needsErrorInfo": true,
+  "originalBottomRow": 62,
+  "originalTopRow": 24,
+  "parentColumnSpace": 29.8125,
+  "parentId": "3vnmjwly2v",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "showDataPointLabel": false,
+  "topRow": 0,
+  "type": "CHART_WIDGET",
+  "version": 1,
+  "widgetId": "p5mop8in2u",
+  "widgetName": "InvtWh_TopCons_Chart",
+  "xAxisName": "Product Line",
+  "yAxisName": "Revenue($)"
+}

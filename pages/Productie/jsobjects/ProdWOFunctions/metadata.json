@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_b73c6f6f-fe7b-46ba-a2f4-c9b3fd8bfe18",
+  "id": "Productie_ProdWOFunctions",
+  "unpublishedCollection": {
+    "name": "ProdWOFunctions",
+    "pageId": "Productie",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  mode: \"create\",\n  workOrderId: null,\n  hasPOs: false,\n  linkedPOs: []\n}"
+      }
+    ]
+  }
+}

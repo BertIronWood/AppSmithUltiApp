@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_abf09a1b-37f4-44f6-9d68-9d7eaea5f7b5",
+  "id": "Logistiek_DeliveryWizard",
+  "unpublishedCollection": {
+    "name": "DeliveryWizard",
+    "pageId": "Logistiek",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  mode: null,\n  flow: \"Purch\",\n  deliveryId: null,\n  status: null,\n  _overdeliveryArmed: false,\n  dirty: false,\n  bucketCount: 0,\n  widgetResetToken: 0,\n  partnerId: \"\",\n  partnerName: \"\",\n  header: {\n    InventLocationId: \"\",\n    PlannedDateTime: null,\n    ETA: null,\n    Reference: \"\",\n    Notes: \"\",\n    TransporterId: \"\",\n    TransporterName: \"\",\n    TransportCost: null\n  },\n  openLines: [],\n  widgetRows: []\n}"
+      }
+    ]
+  }
+}

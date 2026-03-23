@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_5fc51546-de96-4174-971f-188e645158ba",
+  "id": "Voorraadbeheer_Invent_LocFunctions",
+  "unpublishedCollection": {
+    "name": "Invent_LocFunctions",
+    "pageId": "Voorraadbeheer",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  mode: \"idle\",\n  _id: null\n}"
+      }
+    ]
+  }
+}

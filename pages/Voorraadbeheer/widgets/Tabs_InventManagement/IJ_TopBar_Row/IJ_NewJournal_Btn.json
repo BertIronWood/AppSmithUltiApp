@@ -1,0 +1,51 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "SECONDARY",
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconName": "new-layer",
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "0tpovwqx7p",
+  "leftColumn": 15,
+  "minWidth": 50,
+  "mobileBottomRow": 5,
+  "mobileLeftColumn": 43,
+  "mobileRightColumn": 47,
+  "mobileTopRow": 1,
+  "needsErrorInfo": false,
+  "onClick": "{{ InventJournalFunctions.createJournal() }}",
+  "parentColumnSpace": 12.2646484375,
+  "parentId": "oavoaxp0ky",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "hug",
+  "rightColumn": 17,
+  "tooltip": "Nieuw journaal",
+  "topRow": 1,
+  "type": "ICON_BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "ny0ywjty9h",
+  "widgetName": "IJ_NewJournal_Btn"
+}

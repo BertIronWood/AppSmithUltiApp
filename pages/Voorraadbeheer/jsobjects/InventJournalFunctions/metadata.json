@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_227093fa-bf6c-4690-b64f-457a7e1334c2",
+  "id": "Voorraadbeheer_InventJournalFunctions",
+  "unpublishedCollection": {
+    "name": "InventJournalFunctions",
+    "pageId": "Voorraadbeheer",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  journalId: null,\n  locationId: null,\n  onHandRows: [],\n  lineEdits: {}\n}"
+      }
+    ]
+  }
+}

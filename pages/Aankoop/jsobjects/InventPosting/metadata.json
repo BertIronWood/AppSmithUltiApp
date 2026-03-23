@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_bd4e5627-8246-4d7c-9205-299aaa7c4f82",
+  "id": "Aankoop_InventPosting",
+  "unpublishedCollection": {
+    "name": "InventPosting",
+    "pageId": "Aankoop",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

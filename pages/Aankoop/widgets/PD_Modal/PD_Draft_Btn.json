@@ -1,0 +1,66 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 65,
+  "boxShadow": "none",
+  "buttonColor": "#a16207",
+  "buttonVariant": "SECONDARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "text"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "iconAlign": "left",
+  "iconName": "archive",
+  "isDefaultClickDisabled": true,
+  "isDisabled": "{{\n  !(\n    (PurchDeliveryFunctions.state?.newLines || [])\n      .some(r => Number(r.QtyToReceive || 0) > 0)\n  )\n}}",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "2yk18szplh",
+  "leftColumn": 44,
+  "minWidth": 120,
+  "mobileBottomRow": 52,
+  "mobileLeftColumn": 0,
+  "mobileRightColumn": 16,
+  "mobileTopRow": 48,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  (async () => {\n    const res = await PurchDeliveryFunctions.saveDraftDelivery();\n    if (res === \"DRAFT_SAVED\" || res === \"CONTEXT_INVALID\") {\n      closeModal(PD_Modal.name);\n    }\n  })()\n}}\n",
+  "originalBottomRow": 65,
+  "originalTopRow": 61,
+  "parentColumnSpace": 12.72662353515625,
+  "parentId": "zk3plzllns",
+  "parentRowSpace": 10,
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 55,
+  "text": "{{ \"Opslaan planning\" }}",
+  "tooltip": "",
+  "topRow": 61,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "vrsrozu67f",
+  "widgetName": "PD_Draft_Btn"
+}

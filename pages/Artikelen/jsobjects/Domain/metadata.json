@@ -1,0 +1,36 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_d7f32dce-25fa-44bf-940f-f3c5ed933724",
+  "id": "Artikelen_Domain",
+  "unpublishedCollection": {
+    "name": "Domain",
+    "pageId": "Artikelen",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "NAV",
+        "value": "[{\n  key: \"Home\",\n  label: \"Hoofdpagina\",\n  page: \"Hoofdpagina\",\n  roles: [\"All\"]\n}, {\n  key: \"Partners\",\n  label: \"Klanten & Leveranciers\",\n  page: \"Klanten & Leveranciers\",\n  roles: [\"Admin\", \"Sales\", \"Backoffice\"]\n}, {\n  key: \"Items\",\n  label: \"Artikelen\",\n  page: \"Artikelen\",\n  roles: [\"Admin\", \"Sales\", \"Backoffice\"]\n}, {\n  key: \"Sales\",\n  label: \"Verkoop\",\n  page: \"Verkoop\",\n  roles: [\"Admin\", \"Sales\", \"Backoffice\"]\n}, {\n  key: \"Purchase\",\n  label: \"Aankoop\",\n  page: \"Aankoop\",\n  roles: [\"Admin\", \"Backoffice\"]\n}, {\n  key: \"Production\",\n  label: \"Productie\",\n  page: \"Productie\",\n  roles: [\"Admin\", \"Production\", \"Backoffice\"]\n}, {\n  key: \"Warehouse\",\n  label: \"Voorraadbeheer\",\n  page: \"Voorraadbeheer\",\n  roles: [\"Admin\", \"Production\", \"Backoffice\", \"Sales\"]\n}, {\n  key: \"Shipments\",\n  label: \"Zendingen\",\n  page: \"Zendingen\",\n  roles: [\"Admin\", \"Production\", \"Backoffice\", \"Sales\"]\n}, {\n  key: \"Reports\",\n  label: \"Rapporten\",\n  page: \"Rapporten\",\n  roles: [\"Admin\", \"Backoffice\"]\n}, {\n  key: \"Admin\",\n  label: \"Beheer\",\n  page: \"Beheer\",\n  roles: [\"Admin\"]\n}]"
+      },
+      {
+        "name": "ITEM_TYPE",
+        "value": "[\"HOUT\", \"NAGEL\", \"PALLET\", \"DIENST\"]"
+      },
+      {
+        "name": "ITEM_TYPE_OPTIONS",
+        "value": "[{\n  label: \"Hout\",\n  value: \"HOUT\"\n}, {\n  label: \"Nagel\",\n  value: \"NAGEL\"\n}, {\n  label: \"Pallet\",\n  value: \"PALLET\"\n}, {\n  label: \"Dienst\",\n  value: \"DIENST\"\n}]"
+      },
+      {
+        "name": "ITEM_ATTRIBUTES",
+        "value": "{\n  HOUT: [{\n    key: \"dikte\",\n    label: \"Dikte (mm)\",\n    widget: \"number\"\n  }, {\n    key: \"breedte\",\n    label: \"Breedte (mm)\",\n    widget: \"number\"\n  }, {\n    key: \"lengte\",\n    label: \"Lengte (mm)\",\n    widget: \"number\"\n  }, {\n    key: \"htStatus\",\n    label: \"HT status\",\n    widget: \"select\",\n    options: [\"HT\", \"NON-HT\"]\n  }, {\n    key: \"droogheid\",\n    label: \"Droogheid\",\n    widget: \"select\",\n    options: [\"ovengedroogd\", \"niet-ovengedroogd\"]\n  }, {\n    key: \"houtsoort\",\n    label: \"Houtsoort\",\n    widget: \"select\",\n    options: [\"hardhout\", \"zachthout\"]\n  }],\n  NAGEL: [{\n    key: \"lengte\",\n    label: \"Lengte (mm)\",\n    widget: \"number\"\n  }, {\n    key: \"type\",\n    label: \"Type\",\n    widget: \"select\",\n    options: [\"Ringnagel\", \"Schroefnagel\", \"Glad\"]\n  }, {\n    key: \"verpakking\",\n    label: \"Verpakkingseenheid\",\n    widget: \"select\",\n    options: [\"doos\", \"rol\", \"aantal\"]\n  }, {\n    key: \"systeem\",\n    label: \"Schiet-systeem\",\n    widget: \"select\",\n    options: [\"BEA\", \"Bostitch\"]\n  }]\n}"
+      },
+      {
+        "name": "UOM",
+        "value": "[\"PCS\", \"GR\", \"MM\", \"M3\", \"KG\"]"
+      },
+      {
+        "name": "UOM_OPTIONS",
+        "value": "[{\n  label: \"Stuks\",\n  value: \"PCS\"\n}, {\n  label: \"Gram\",\n  value: \"GR\"\n}, {\n  label: \"Kilogram\",\n  value: \"KG\"\n}, {\n  label: \"Millimeter\",\n  value: \"MM\"\n}, {\n  label: \"Kubieke meter\",\n  value: \"M3\"\n}]"
+      }
+    ]
+  }
+}

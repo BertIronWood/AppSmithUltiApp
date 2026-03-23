@@ -1,0 +1,76 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 4,
+  "boxShadow": "none",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => ( \n  ItemDetail.isCreateMode()\n    ? \"doos\"\n    : (Items_Table.selectedRow.attributes.verpakking || \"\")\n))(Sel_NAGEL_Verpakking.options, Sel_NAGEL_Verpakking.serverSideFiltering) }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "defaultOptionValue"
+    },
+    {
+      "key": "isRequired"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "isRequired"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onOptionChange"
+    }
+  ],
+  "isDisabled": false,
+  "isFilterable": false,
+  "isLoading": false,
+  "isRequired": "{{ ItemDetail.state.type === \"NAGEL\" }}",
+  "isVisible": true,
+  "key": "0aaokmxq92",
+  "labelAlignment": "left",
+  "labelPosition": "Left",
+  "labelText": "Verpak.Eh",
+  "labelTextSize": "0.875rem",
+  "labelWidth": "10",
+  "leftColumn": 28,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 6,
+  "mobileLeftColumn": 27,
+  "mobileRightColumn": 47,
+  "mobileTopRow": 0,
+  "needsErrorInfo": false,
+  "onOptionChange": "",
+  "optionLabel": "label",
+  "optionValue": "value",
+  "parentColumnSpace": 9.906158447265625,
+  "parentId": "cl12huzr3m",
+  "parentRowSpace": 10,
+  "placeholderText": "Select option",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 58,
+  "serverSideFiltering": false,
+  "sourceData": "{{ [\n  { label: \"Doos\", value: \"doos\" },\n  { label: \"Rol\", value: \"rol\" },\n  { label: \"Aantal\", value: \"aantal\" }\n] }}",
+  "topRow": 0,
+  "type": "SELECT_WIDGET",
+  "version": 1,
+  "widgetId": "gr08ddjmtc",
+  "widgetName": "Sel_NAGEL_Verpakking"
+}

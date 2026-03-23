@@ -1,0 +1,36 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_281cdd48-e16f-4efc-a508-d59ada8e47a5",
+  "id": "Productie_Domain",
+  "unpublishedCollection": {
+    "name": "Domain",
+    "pageId": "Productie",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "Invent_GROUP_TYPE",
+        "value": "{\n  PURCH_DELIVERY: \"PurchDelivery\",\n  SALES_SHIPMENT: \"SalesShipment\",\n  PROD_ORDER: \"ProdOrder\",\n  ADJUSTMENT: \"Adjustment\",\n  TRANSFER: \"Transfer\"\n}"
+      },
+      {
+        "name": "Invent_REF_TYPE",
+        "value": "{\n  PURCH_DELIVERY_LINE: \"PurchDeliveryLine\",\n  PROD_ORDER: \"ProdOrder\",\n  PROD_ORDER_BOMLINE: \"ProdOrderBomLine\"\n}"
+      },
+      {
+        "name": "Invent_TX_TYPE",
+        "value": "{\n  PURCH_RECEIPT: \"PURCH_RECEIPT\",\n  PROD_OUTPUT: \"PROD_OUTPUT\",\n  PROD_CONSUME: \"PROD_CONSUME\",\n  ADJUSTMENT: \"ADJUSTMENT\",\n  TRANSFER_OUT: \"TRANSFER_OUT\",\n  TRANSFER_IN: \"TRANSFER_IN\"\n}"
+      },
+      {
+        "name": "WO_STATUS",
+        "value": "[{\n  label: \"Open\",\n  value: \"Open\"\n}, {\n  label: \"Vrijgegeven\",\n  value: \"Released\"\n}, {\n  label: \"Afgewerkt\",\n  value: \"Done\"\n}, {\n  label: \"Afgesloten\",\n  value: \"Closed\"\n}, {\n  label: \"Geannuleerd\",\n  value: \"Cancelled\"\n}]"
+      },
+      {
+        "name": "SO_STATUS",
+        "value": "[{\n  label: \"Open\",\n  value: \"Open\"\n}, {\n  label: \"Vrijgegeven\",\n  value: \"Released\"\n}, {\n  label: \"Afgewerkt\",\n  value: \"Done\"\n}, {\n  label: \"Geannuleerd\",\n  value: \"Cancelled\"\n}]"
+      },
+      {
+        "name": "PO_STATUS",
+        "value": "[{\n  label: \"Gestart\",\n  value: \"Started\"\n}, {\n  label: \"Afgewerkt\",\n  value: \"Completed\"\n}, {\n  label: \"Geannuleerd\",\n  value: \"Cancelled\"\n}]"
+      }
+    ]
+  }
+}

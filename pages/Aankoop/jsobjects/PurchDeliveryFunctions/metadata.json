@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_141a7142-5426-40c3-b115-e74accd9cce2",
+  "id": "Aankoop_PurchDeliveryFunctions",
+  "unpublishedCollection": {
+    "name": "PurchDeliveryFunctions",
+    "pageId": "Aankoop",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  newLines: [],\n  lastDeliveryId: null,\n  _overdeliveryArmed: false,\n  corr: {\n    baseDeliveryId: null,\n    basePurchId: null,\n    baseDeliveryRow: null,\n    locationId: null,\n    receiptDateTime: null,\n    lines: [],\n    reason: \"\"\n  }\n}"
+      }
+    ]
+  }
+}

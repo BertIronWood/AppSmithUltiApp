@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_bd1448cb-7928-4209-8a0d-d3e071ee03a9",
+  "id": "Verkoop_PurchPdf",
+  "unpublishedCollection": {
+    "name": "PurchPdf",
+    "pageId": "Verkoop",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

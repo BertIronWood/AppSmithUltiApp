@@ -1,0 +1,60 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "alignWidget": "LEFT",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 18,
+  "defaultCheckedState": "{{\n  ItemDetail.isCreateMode()\n    ? false\n    : !!Items_Table.selectedRow?.showInProduction\n}}\n",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "defaultCheckedState"
+    }
+  ],
+  "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicPropertyPathList": [
+    {
+      "key": "defaultCheckedState"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onCheckChange"
+    }
+  ],
+  "isDisabled": false,
+  "isLoading": false,
+  "isRequired": false,
+  "isVisible": true,
+  "key": "bnrssxx9ce",
+  "label": "Zichtbaar in Shopfloor\n",
+  "labelPosition": "Right",
+  "leftColumn": 32,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 21,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 13,
+  "mobileTopRow": 17,
+  "needsErrorInfo": false,
+  "onCheckChange": "",
+  "originalBottomRow": 18,
+  "originalTopRow": 14,
+  "parentColumnSpace": 9.55230712890625,
+  "parentId": "2fz9834ecd",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 44,
+  "topRow": 14,
+  "type": "CHECKBOX_WIDGET",
+  "version": 1,
+  "widgetId": "iksbc5yrqw",
+  "widgetName": "Chk_Edit_ShowInProduction"
+}

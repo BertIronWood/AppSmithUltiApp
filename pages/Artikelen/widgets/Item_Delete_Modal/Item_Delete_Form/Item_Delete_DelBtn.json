@@ -1,0 +1,55 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 17,
+  "boxShadow": "none",
+  "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": true,
+  "dynamicBindingPathList": [
+    {
+      "key": "buttonColor"
+    },
+    {
+      "key": "borderRadius"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "op5hhqjwp3",
+  "leftColumn": 38,
+  "minWidth": 120,
+  "mobileBottomRow": 37,
+  "mobileLeftColumn": 46,
+  "mobileRightColumn": 62,
+  "mobileTopRow": 33,
+  "needsErrorInfo": false,
+  "onClick": "{{\n  Item_Delete.run()\n    .then(() => Items_Find.run())\n    .then(() => {\n      ItemDetail.loadFromSelected();          // ✅ form syncen / leegmaken\n      showAlert(\"Artikel verwijderd.\",\"success\");\n      closeModal(Item_Delete_Modal.name);\n    })\n    .catch(e => \n      showAlert(\n        Item_Delete.responseMeta?.message || e?.message || \"Verwijdering gefaald.\",\"error\"\n      )\n    )\n}}\n",
+  "originalBottomRow": 17,
+  "originalTopRow": 13,
+  "parentId": "aozjwki5n2",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": true,
+  "responsiveBehavior": "hug",
+  "rightColumn": 64,
+  "text": "Artikel verwijderen",
+  "topRow": 13,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "3j1ys4924w",
+  "widgetName": "Item_Delete_DelBtn"
+}

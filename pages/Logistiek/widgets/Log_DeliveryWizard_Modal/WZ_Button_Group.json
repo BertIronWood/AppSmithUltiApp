@@ -1,0 +1,219 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 81,
+  "boxShadow": "none",
+  "buttonVariant": "PRIMARY",
+  "childStylesheet": {
+    "button": {
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}"
+    }
+  },
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "groupButtons.groupButton1.buttonColor"
+    },
+    {
+      "key": "groupButtons.groupButton2.buttonColor"
+    },
+    {
+      "key": "groupButtons.groupButton1.isVisible"
+    },
+    {
+      "key": "groupButtons.groupButton2.isVisible"
+    },
+    {
+      "key": "groupButtons.groupButton1.label"
+    },
+    {
+      "key": "groupButtons.groupButton2.label"
+    },
+    {
+      "key": "groupButtons.groupButton3.label"
+    },
+    {
+      "key": "groupButtons.groupButton3.iconName"
+    },
+    {
+      "key": "groupButtons.groupButton2.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton3.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton3.isVisible"
+    },
+    {
+      "key": "groupButtons.groupButton3.buttonColor"
+    },
+    {
+      "key": "groupButtons.groupButton1.isDisabled"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "groupButtons.groupButton1.isVisible"
+    },
+    {
+      "key": "groupButtons.groupButton2.isVisible"
+    },
+    {
+      "key": "groupButtons.groupButton1.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton2.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton3.iconName"
+    },
+    {
+      "key": "groupButtons.groupButton3.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton1.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton2.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton3.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton3.isVisible"
+    },
+    {
+      "key": "groupButtons.groupButton1.buttonColor"
+    },
+    {
+      "key": "groupButtons.groupButton2.buttonColor"
+    },
+    {
+      "key": "groupButtons.groupButton3.buttonColor"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "groupButtons.groupButton1.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton2.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton3.onClick"
+    }
+  ],
+  "groupButtons": {
+    "groupButton1": {
+      "buttonColor": "{{ \"#185fa5\" }}",
+      "buttonType": "SIMPLE",
+      "disabledWhenInvalid": false,
+      "iconAlign": "left",
+      "iconName": "archive",
+      "id": "groupButton1",
+      "index": 0,
+      "isDisabled": "{{ (WZ_LinesBucket.model?.bucketCount || 0) === 0 || (DeliveryWizard.state.mode === \"CREATE\" && !DeliveryWizard.state.partnerId) }}",
+      "isVisible": "{{\n  DeliveryWizard.state.mode === \"CREATE\" ||\n  (DeliveryWizard.state.mode === \"EDIT\" && DeliveryWizard.state.status === \"Draft\")\n}}",
+      "label": "{{ DeliveryWizard.state.mode === \"CREATE\" ? \"Opslaan als Draft\" : \"Wijzigingen opslaan\" }}",
+      "menuItems": {},
+      "onClick": "{{\n  (async () => {\n    const r = DeliveryWizard.state.mode === \"CREATE\"\n      ? await DeliveryWizard.saveDraft()\n      : await DeliveryWizard.updateDraft();\n    if (r === \"DRAFT_SAVED\" || r === \"UPDATED\") {\n      closeModal(Log_DeliveryWizard_Modal.name);\n      await LogistiekEngine.refreshFeed();\n    }\n  })()\n}}",
+      "placement": "CENTER",
+      "widgetId": ""
+    },
+    "groupButton2": {
+      "buttonColor": "{{ DeliveryWizard.state.status === \"Posted\" ? \"#0f6e56\" : \"#1d9e75\" }}",
+      "buttonType": "SIMPLE",
+      "disabledWhenInvalid": false,
+      "iconName": "add",
+      "id": "groupButton2",
+      "index": 1,
+      "isDisabled": "{{\n  (WZ_LinesBucket.model?.bucketCount || 0) === 0 ||\n  !WZ_Location_Sel.selectedOptionValue\n}}",
+      "isVisible": "{{\n  DeliveryWizard.state.mode === \"CREATE\" ||\n  DeliveryWizard.state.status === \"Draft\"\n}}",
+      "label": "{{ DeliveryWizard.state.flow === \"Sales\" ? \"Zending boeken\" : \"Levering boeken\" }}",
+      "menuItems": {},
+      "onClick": "{{\n  (async () => {\n    const r = DeliveryWizard.state.mode === \"CREATE\"\n      ? await DeliveryWizard.postNow(DeliveryWizard.state._overdeliveryArmed)\n      : await DeliveryWizard.postDraft();\n    if (r === \"POSTED\") {\n      closeModal(Log_DeliveryWizard_Modal.name);\n      await LogistiekEngine.refreshFeed();\n    }\n  })()\n}}",
+      "placement": "CENTER",
+      "widgetId": ""
+    },
+    "groupButton3": {
+      "buttonColor": "{{ DeliveryWizard.state.status === \"Posted\" ? \"#185fa5\" : \"#a32d2d\" }}",
+      "buttonType": "SIMPLE",
+      "disabledWhenInvalid": false,
+      "iconName": "{{ DeliveryWizard.state.status === \"Posted\" ? \"edit\" : \"trash\" }}",
+      "id": "groupButton3",
+      "index": 2,
+      "isDisabled": "{{ DeliveryWizard.state.status === \"Posted\" && !DeliveryWizard.state.dirty }}",
+      "isVisible": "{{ DeliveryWizard.state.mode === \"EDIT\" }}",
+      "label": "{{ DeliveryWizard.state.status === \"Posted\" ? \"Correctie opslaan\" : \"Verwijderen\" }}",
+      "menuItems": {
+        "menuItem1": {
+          "backgroundColor": "#FFFFFF",
+          "disabledWhenInvalid": false,
+          "id": "menuItem1",
+          "index": 0,
+          "isDisabled": false,
+          "isVisible": true,
+          "label": "First Option",
+          "onClick": "",
+          "widgetId": ""
+        },
+        "menuItem2": {
+          "backgroundColor": "#FFFFFF",
+          "disabledWhenInvalid": false,
+          "id": "menuItem2",
+          "index": 1,
+          "isDisabled": false,
+          "isVisible": true,
+          "label": "Second Option",
+          "onClick": "",
+          "widgetId": ""
+        },
+        "menuItem3": {
+          "backgroundColor": "#DD4B34",
+          "disabledWhenInvalid": false,
+          "iconAlign": "right",
+          "iconColor": "#FFFFFF",
+          "iconName": "trash",
+          "id": "menuItem3",
+          "index": 2,
+          "isDisabled": false,
+          "isVisible": true,
+          "label": "Delete",
+          "onClick": "",
+          "textColor": "#FFFFFF",
+          "widgetId": ""
+        }
+      },
+      "onClick": "{{\n  (async () => {\n    const r = DeliveryWizard.state.status === \"Posted\"\n      ? await DeliveryWizard.correctPosted()\n      : await DeliveryWizard.deleteDraft();\n    if (r === \"DELETED\" || r === \"CORRECTED\") {\n      closeModal(Log_DeliveryWizard_Modal.name);\n      await LogistiekEngine.refreshFeed();\n    }\n  })()\n}}",
+      "placement": "CENTER",
+      "widgetId": ""
+    }
+  },
+  "isCanvas": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "dsv0y2hj6y",
+  "leftColumn": 0,
+  "minWidth": 450,
+  "mobileBottomRow": 107,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 25,
+  "mobileTopRow": 103,
+  "needsErrorInfo": false,
+  "orientation": "horizontal",
+  "originalBottomRow": 81,
+  "originalTopRow": 77,
+  "parentColumnSpace": 26.203125,
+  "parentId": "t4devx37sr",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "topRow": 77,
+  "type": "BUTTON_GROUP_WIDGET",
+  "version": 1,
+  "widgetId": "csbdvnhmy7",
+  "widgetName": "WZ_Button_Group"
+}

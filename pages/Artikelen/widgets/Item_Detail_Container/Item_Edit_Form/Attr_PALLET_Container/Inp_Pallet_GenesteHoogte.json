@@ -1,0 +1,81 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "autoFocus": false,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 9,
+  "boxShadow": "none",
+  "defaultText": "{{\n  (() => {\n    const attrs = Items_Table.selectedRow.attributes || {};\n\n    // Edit mode: gebruik bestaande waarde uit DB als die bestaat\n    if (!ItemDetail.isCreateMode() && attrs.gestapeldeHoogte2 != null) {\n      return String(attrs.gestapeldeHoogte2);\n    }\n\n    // Default: 2 × dikte\n    const dikte =\n      Number(Inp_Pallet_Dikte.text || attrs.dikte || 0);\n    return dikte ? String(dikte * attrs.qtyPerStapel) : \"\";\n  })()\n}}\n",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "defaultText"
+    },
+    {
+      "key": "isRequired"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "isRequired"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onTextChanged"
+    }
+  ],
+  "iconAlign": "left",
+  "inputType": "NUMBER",
+  "isDisabled": "{{ !Chk_Pallet_Genest.isChecked }}",
+  "isLoading": false,
+  "isRequired": "{{ ItemDetail.state.type === \"PALLET\" }}",
+  "isVisible": true,
+  "key": "4o7ffwdrh7",
+  "label": "Stapel hoogte (mm)",
+  "labelAlignment": "left",
+  "labelPosition": "Left",
+  "labelStyle": "",
+  "labelTextSize": "0.875rem",
+  "labelWidth": "10",
+  "leftColumn": 28,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 8,
+  "mobileLeftColumn": 2,
+  "mobileRightColumn": 22,
+  "mobileTopRow": 1,
+  "needsErrorInfo": false,
+  "onTextChanged": "",
+  "originalBottomRow": 9,
+  "originalTopRow": 5,
+  "parentColumnSpace": 9.906158447265625,
+  "parentId": "myzeh7ma13",
+  "parentRowSpace": 10,
+  "placeholderText": "",
+  "renderMode": "CANVAS",
+  "resetOnSubmit": true,
+  "responsiveBehavior": "fill",
+  "rightColumn": 54,
+  "shouldAllowAutofill": false,
+  "showStepArrows": false,
+  "tooltip": "",
+  "topRow": 5,
+  "type": "INPUT_WIDGET_V2",
+  "version": 2,
+  "widgetId": "5t1mu8g1qp",
+  "widgetName": "Inp_Pallet_GenesteHoogte"
+}

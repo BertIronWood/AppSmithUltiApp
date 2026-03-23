@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_81413c42-8ed6-443b-b259-edaa23e2023d",
+  "id": "Rapporten_Domain",
+  "unpublishedCollection": {
+    "name": "Domain",
+    "pageId": "Rapporten",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "NAV",
+        "value": "[{\n  key: \"Home\",\n  label: \"Hoofdpagina\",\n  page: \"Hoofdpagina\",\n  roles: [\"All\"]\n}, {\n  key: \"Partners\",\n  label: \"Klanten & Leveranciers\",\n  page: \"Klanten & Leveranciers\",\n  roles: [\"Admin\", \"Sales\", \"Backoffice\"]\n}, {\n  key: \"Items\",\n  label: \"Artikelen\",\n  page: \"Artikelen\",\n  roles: [\"Admin\", \"Sales\", \"Backoffice\"]\n}, {\n  key: \"Sales\",\n  label: \"Verkoop\",\n  page: \"Verkoop\",\n  roles: [\"Admin\", \"Sales\", \"Backoffice\"]\n}, {\n  key: \"Purchase\",\n  label: \"Inkoop\",\n  page: \"Inkoop\",\n  roles: [\"Admin\", \"Backoffice\"]\n}, {\n  key: \"Production\",\n  label: \"Productie\",\n  page: \"Productie\",\n  roles: [\"Admin\", \"Production\", \"Backoffice\"]\n}, {\n  key: \"Warehouse\",\n  label: \"Voorraadbeheer\",\n  page: \"Voorraadbeheer\",\n  roles: [\"Admin\", \"Production\", \"Backoffice\", \"Sales\"]\n}, {\n  key: \"Shipments\",\n  label: \"Zendingen\",\n  page: \"Zendingen\",\n  roles: [\"Admin\", \"Production\", \"Backoffice\", \"Sales\"]\n}, {\n  key: \"Reports\",\n  label: \"Rapporten\",\n  page: \"Rapporten\",\n  roles: [\"Admin\", \"Backoffice\"]\n}, {\n  key: \"Admin\",\n  label: \"Beheer\",\n  page: \"Beheer\",\n  roles: [\"Admin\"]\n}]"
+      }
+    ]
+  }
+}

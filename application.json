@@ -1,0 +1,89 @@
+{
+  "appIsExample": false,
+  "appLayout": {
+    "type": "FLUID"
+  },
+  "applicationDetail": {
+    "navigationSetting": {
+      "colorStyle": "light",
+      "logoAssetId": "",
+      "logoConfiguration": "logoAndApplicationTitle",
+      "navStyle": "sidebar",
+      "orientation": "side",
+      "position": "static",
+      "showNavbar": true,
+      "showSignIn": false
+    },
+    "themeSetting": {
+      "appMaxWidth": "LARGE",
+      "density": 1.0,
+      "sizing": 1.0
+    }
+  },
+  "applicationVersion": 2,
+  "collapseInvisibleWidgets": true,
+  "color": "#C2DAF0",
+  "evaluationVersion": 2,
+  "pages": [
+    {
+      "id": "Hoofdpagina",
+      "isDefault": true
+    },
+    {
+      "id": "Zakenrelaties",
+      "isDefault": false
+    },
+    {
+      "id": "Aankoop",
+      "isDefault": false
+    },
+    {
+      "id": "Verkoop",
+      "isDefault": false
+    },
+    {
+      "id": "Artikelen",
+      "isDefault": false
+    },
+    {
+      "id": "Productie",
+      "isDefault": false
+    },
+    {
+      "id": "Voorraadbeheer",
+      "isDefault": false
+    },
+    {
+      "id": "Logistiek",
+      "isDefault": false
+    },
+    {
+      "id": "Rapporten",
+      "isDefault": false
+    },
+    {
+      "id": "Beheer",
+      "isDefault": false
+    }
+  ],
+  "unpublishedAppLayout": {
+    "type": "FLUID"
+  },
+  "unpublishedApplicationDetail": {
+    "navigationSetting": {
+      "colorStyle": "light",
+      "logoAssetId": "",
+      "logoConfiguration": "logoAndApplicationTitle",
+      "navStyle": "sidebar",
+      "orientation": "side",
+      "position": "static",
+      "showNavbar": true,
+      "showSignIn": false
+    },
+    "themeSetting": {
+      "appMaxWidth": "LARGE",
+      "density": 1.0,
+      "sizing": 1.0
+    }
+  }
+}

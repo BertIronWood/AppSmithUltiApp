@@ -1,0 +1,24 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_b37c3412-68cc-4b9c-a253-f2232ff7fbc5",
+  "id": "Logistiek_Domain",
+  "unpublishedCollection": {
+    "name": "Domain",
+    "pageId": "Logistiek",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "Invent_GROUP_TYPE",
+        "value": "{\n  PURCH_DELIVERY: \"PurchDelivery\",\n  SALES_SHIPMENT: \"SalesShipment\",\n  PROD_ORDER: \"ProdOrder\",\n  ADJUSTMENT: \"Adjustment\",\n  TRANSFER: \"Transfer\"\n}"
+      },
+      {
+        "name": "Invent_REF_TYPE",
+        "value": "{\n  PURCH_DELIVERY_LINE: \"PurchDeliveryLine\",\n  SALES_DELIVERY_LINE: \"SalesDeliveryLine\",\n  PROD_ORDER: \"ProdOrder\",\n  PROD_ORDER_BOMLINE: \"ProdOrderBomLine\"\n}"
+      },
+      {
+        "name": "Invent_TX_TYPE",
+        "value": "{\n  PURCH_RECEIPT: \"PURCH_RECEIPT\",\n  SALES_ISSUE: \"SALES_ISSUE\",\n  PROD_OUTPUT: \"PROD_OUTPUT\",\n  PROD_CONSUME: \"PROD_CONSUME\",\n  ADJUSTMENT: \"ADJUSTMENT\",\n  TRANSFER_OUT: \"TRANSFER_OUT\",\n  TRANSFER_IN: \"TRANSFER_IN\"\n}"
+      }
+    ]
+  }
+}

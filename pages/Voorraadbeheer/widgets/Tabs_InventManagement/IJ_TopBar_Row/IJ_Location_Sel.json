@@ -1,0 +1,75 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 5,
+  "boxShadow": "none",
+  "defaultOptionValue": "{{ ((options, serverSideFiltering) => (  (Invent_Locations_FindAll.data?.[0]?.InventLocationId) || \"DWK-001\" ))(IJ_Location_Sel.options, IJ_Location_Sel.serverSideFiltering) }}",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "defaultOptionValue"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "onOptionChange"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onOptionChange"
+    }
+  ],
+  "isDisabled": false,
+  "isFilterable": true,
+  "isLoading": false,
+  "isRequired": true,
+  "isVisible": true,
+  "key": "jb5u111rll",
+  "labelAlignment": "left",
+  "labelPosition": "Left",
+  "labelText": "Locatie",
+  "labelTextSize": "0.875rem",
+  "labelWidth": "2",
+  "leftColumn": 0,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 59,
+  "mobileLeftColumn": 20,
+  "mobileRightColumn": 40,
+  "mobileTopRow": 52,
+  "needsErrorInfo": false,
+  "onOptionChange": "{{ InventJournalFunctions.refreshOpenJournals() }}",
+  "optionLabel": "label",
+  "optionValue": "value",
+  "originalBottomRow": 59,
+  "originalTopRow": 52,
+  "parentColumnSpace": 29.8125,
+  "parentId": "oavoaxp0ky",
+  "parentRowSpace": 10,
+  "placeholderText": "Select option",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 8,
+  "serverSideFiltering": false,
+  "sourceData": "{{\n(Invent_Locations_FindAll.data || []).map(l => ({\n    label: `${l.InventLocationId}${l.name ? \" - \" + l.name : \"\"}`,\n    value: l.InventLocationId\n  }))\n}}",
+  "topRow": 1,
+  "type": "SELECT_WIDGET",
+  "version": 1,
+  "widgetId": "y2n5f8i4lf",
+  "widgetName": "IJ_Location_Sel"
+}

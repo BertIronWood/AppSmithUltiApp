@@ -1,0 +1,11 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_fa6a6465-5524-4b3e-b8bc-062ab39892fd",
+  "id": "Productie_ProdPosting",
+  "unpublishedCollection": {
+    "name": "ProdPosting",
+    "pageId": "Productie",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": []
+  }
+}

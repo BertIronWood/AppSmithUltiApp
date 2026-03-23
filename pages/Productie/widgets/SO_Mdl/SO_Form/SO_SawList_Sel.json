@@ -1,0 +1,78 @@
+{
+  "accentColor": "{{appsmith.theme.colors.primaryColor}}",
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 11,
+  "boxShadow": "none",
+  "defaultOptionValue": "",
+  "dynamicBindingPathList": [
+    {
+      "key": "accentColor"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "isDisabled"
+    }
+  ],
+  "dynamicHeight": "FIXED",
+  "dynamicPropertyPathList": [
+    {
+      "key": "sourceData"
+    },
+    {
+      "key": "isDisabled"
+    },
+    {
+      "key": "onOptionChange"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onOptionChange"
+    }
+  ],
+  "isDisabled": "{{ SawOrderFunctions.isEditMode() }}",
+  "isFilterable": true,
+  "isLoading": false,
+  "isRequired": true,
+  "isVisible": true,
+  "key": "iwkqngvqc5",
+  "labelAlignment": "left",
+  "labelPosition": "Top",
+  "labelText": "Kies gewenste zaaglijst",
+  "labelTextSize": "0.875rem",
+  "labelWidth": 5,
+  "leftColumn": 0,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 17,
+  "mobileLeftColumn": 1,
+  "mobileRightColumn": 21,
+  "mobileTopRow": 10,
+  "needsErrorInfo": false,
+  "onOptionChange": "{{ SawOrderFunctions._loadViewerForSawListObjId(SO_SawList_Sel.selectedOptionValue) }}",
+  "optionLabel": "label",
+  "optionValue": "value",
+  "originalBottomRow": 11,
+  "originalTopRow": 4,
+  "parentColumnSpace": 6.9375,
+  "parentId": "2zj8eznm4g",
+  "parentRowSpace": 10,
+  "placeholderText": "Select option",
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "serverSideFiltering": false,
+  "sourceData": "{{\n(SawLists_FindAllActive_RAW.data || []).map(x => {\n  const note = (x.note || \"\").trim();\n  const raw  = x.rawSku || \"—\";\n  const len  = x.rawLen ? `${x.rawLen}mm` : \"len ?\";\n  const kerf = (x.kerfMm ?? 3);\n  const cnt  = (x.layoutCnt ?? 0);\n\n  return {\n    label: `${x.SawListId} — ${raw} (${len}) • kerf ${kerf}mm • ${cnt} stukken${note ? ` • ${note}` : \"\"}`,\n    value: String(x._id?.$oid || x._id)   // ✅ value = sawlist _id\n  };\n})\n}}",
+  "topRow": 4,
+  "type": "SELECT_WIDGET",
+  "version": 1,
+  "widgetId": "lmf8rmetnm",
+  "widgetName": "SO_SawList_Sel"
+}

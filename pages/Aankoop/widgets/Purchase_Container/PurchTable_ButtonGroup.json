@@ -1,0 +1,145 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 4,
+  "boxShadow": "none",
+  "buttonVariant": "SECONDARY",
+  "childStylesheet": {
+    "button": {
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}"
+    }
+  },
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "groupButtons.groupButton2.buttonColor"
+    },
+    {
+      "key": "groupButtons.groupButton2.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton3.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButtonpcveizegzr.buttonColor"
+    }
+  ],
+  "dynamicPropertyPathList": [
+    {
+      "key": "groupButtons.groupButton2.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton2.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton3.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton1.isDisabled"
+    },
+    {
+      "key": "groupButtons.groupButton1.onClick"
+    }
+  ],
+  "dynamicTriggerPathList": [
+    {
+      "key": "groupButtons.groupButton2.onClick"
+    },
+    {
+      "key": "groupButtons.groupButton3.onClick"
+    },
+    {
+      "key": "groupButtons.groupButtonpcveizegzr.onClick"
+    }
+  ],
+  "groupButtons": {
+    "groupButton2": {
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonType": "SIMPLE",
+      "disabledWhenInvalid": false,
+      "iconName": "add",
+      "id": "groupButton2",
+      "index": 0,
+      "isDisabled": "{{ PurchFunctions.isCreateMode() }}",
+      "isVisible": true,
+      "label": "Nieuw order",
+      "menuItems": {},
+      "onClick": "{{ PurchFunctions.initNew() }}",
+      "placement": "CENTER",
+      "widgetId": ""
+    },
+    "groupButton3": {
+      "buttonColor": "#b91c1c",
+      "buttonType": "SIMPLE",
+      "disabledWhenInvalid": false,
+      "iconName": "trash",
+      "id": "groupButton3",
+      "index": 1,
+      "isDisabled": "{{ PurchFunctions.isCreateMode() || !PurchFunctions.isEditMode() }}",
+      "isVisible": true,
+      "label": "",
+      "menuItems": {
+        "menuItem3": {
+          "backgroundColor": "#b91c1c",
+          "disabledWhenInvalid": false,
+          "iconAlign": "right",
+          "iconColor": "#FFFFFF",
+          "iconName": "trash",
+          "id": "menuItem3",
+          "index": 0,
+          "isDisabled": false,
+          "isVisible": true,
+          "label": "Delete",
+          "onClick": "",
+          "textColor": "#FFFFFF",
+          "widgetId": ""
+        }
+      },
+      "onClick": "{{showModal(PT_Delete_Modal.name);}}",
+      "placement": "CENTER",
+      "widgetId": ""
+    },
+    "groupButtonpcveizegzr": {
+      "buttonColor": "{{appsmith.theme.colors.primaryColor}}",
+      "buttonType": "SIMPLE",
+      "iconName": "cog",
+      "id": "groupButtonpcveizegzr",
+      "index": 2,
+      "isDisabled": false,
+      "isSeparator": false,
+      "isVisible": true,
+      "itemType": "BUTTON",
+      "label": "",
+      "menuItems": {},
+      "onClick": "{{NS_List_Simple.run();\nshowModal(PO_Settings_Modal.name);}}",
+      "placement": "CENTER",
+      "variant": "filled",
+      "widgetId": "7omdeypxd4"
+    }
+  },
+  "isCanvas": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "1ewlral03u",
+  "leftColumn": 56,
+  "minWidth": 450,
+  "mobileBottomRow": 56,
+  "mobileLeftColumn": 18,
+  "mobileRightColumn": 42,
+  "mobileTopRow": 52,
+  "needsErrorInfo": false,
+  "orientation": "horizontal",
+  "parentColumnSpace": 17.046875,
+  "parentId": "b6bqkg0fmr",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "topRow": 0,
+  "type": "BUTTON_GROUP_WIDGET",
+  "version": 1,
+  "widgetId": "wk4lr8ktav",
+  "widgetName": "PurchTable_ButtonGroup"
+}

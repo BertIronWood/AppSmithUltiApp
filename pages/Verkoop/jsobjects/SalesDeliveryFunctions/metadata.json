@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_3800216e-f592-4253-ac5b-82a20409e7ab",
+  "id": "Verkoop_SalesDeliveryFunctions",
+  "unpublishedCollection": {
+    "name": "SalesDeliveryFunctions",
+    "pageId": "Verkoop",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "state",
+        "value": "{\n  newLines: [],\n  lastDeliveryId: null,\n  _overdeliveryArmed: false,\n  corr: {\n    baseDeliveryId: null,\n    baseSalesId: null,\n    baseDeliveryRow: null,\n    locationId: null,\n    deliveryDateTime: null,\n    lines: [],\n    reason: \"\"\n  }\n}"
+      }
+    ]
+  }
+}

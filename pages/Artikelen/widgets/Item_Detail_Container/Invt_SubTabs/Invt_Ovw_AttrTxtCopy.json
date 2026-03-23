@@ -1,0 +1,55 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 53,
+  "dynamicBindingPathList": [
+    {
+      "key": "truncateButtonColor"
+    },
+    {
+      "key": "fontFamily"
+    },
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "text"
+    }
+  ],
+  "dynamicHeight": "AUTO_HEIGHT",
+  "dynamicTriggerPathList": [],
+  "fontFamily": "{{appsmith.theme.fontFamily.appFont}}",
+  "fontSize": "0.875rem",
+  "fontStyle": "ITALIC",
+  "isLoading": false,
+  "isVisible": true,
+  "key": "d6ue47lqe5",
+  "leftColumn": 0,
+  "maxDynamicHeight": 9000,
+  "minDynamicHeight": 4,
+  "minWidth": 450,
+  "mobileBottomRow": 46,
+  "mobileLeftColumn": 3,
+  "mobileRightColumn": 19,
+  "mobileTopRow": 42,
+  "needsErrorInfo": false,
+  "originalBottomRow": 53,
+  "originalTopRow": 49,
+  "overflow": "NONE",
+  "parentColumnSpace": 15.597076416015625,
+  "parentId": "ftpmdlnvax",
+  "parentRowSpace": 10,
+  "renderMode": "CANVAS",
+  "responsiveBehavior": "fill",
+  "rightColumn": 64,
+  "shouldTruncate": false,
+  "text": "{{\n(() => {\n  const s = Invt_Q_ConsumptionSummary.data?.[0];\n  const h = Invt_Q_StockSummary.data?.[0];\n  if (!s && !h) return \"\";\n\n  const parts = [];\n\n  if (s?.firstTxDateTime) {\n    parts.push(`Historiek sinds ${Invt_Controller.formatDate(s.firstTxDateTime)}`);\n  }\n\n  if (s?.daysWithMovement30 != null) {\n    parts.push(`${s.daysWithMovement30} actieve dag(en) in de laatste 30 dagen`);\n  }\n\n  if (s?.peakDay30?.day) {\n    parts.push(`Piekdag: ${Invt_Controller.formatDate(s.peakDay30.day)} (${Number(s.peakDay30.totalOut || 0).toLocaleString(\"nl-BE\")} ${Invt_Controller.getSelectedUom()})`);\n  }\n\n  const dominant = [\n    { key: \"Productie\", value: Number(s?.prod30d || 0) },\n    { key: \"Verkoop\", value: Number(s?.sales30d || 0) },\n    { key: \"Correctie\", value: Number(s?.mutation30d || 0) }\n  ].sort((a, b) => b.value - a.value)[0];\n\n  if (dominant && dominant.value > 0) {\n    parts.push(`Voornaamste uitstroom 30d: ${dominant.key}`);\n  }\n\n  return parts.join(\" • \");\n})()\n}}",
+  "textAlign": "LEFT",
+  "textColor": "#231F20",
+  "topRow": 49,
+  "truncateButtonColor": "{{appsmith.theme.colors.primaryColor}}",
+  "type": "TEXT_WIDGET",
+  "version": 1,
+  "widgetId": "ayfk3zrryk",
+  "widgetName": "Invt_Ovw_AttrTxtCopy"
+}

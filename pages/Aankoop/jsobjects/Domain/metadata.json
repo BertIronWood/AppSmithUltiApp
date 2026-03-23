@@ -1,0 +1,36 @@
+{
+  "gitSyncId": "68ee60e3da9ca400009d1c37_a42a6357-7ccb-4c27-8c28-43e0811ad713",
+  "id": "Aankoop_Domain",
+  "unpublishedCollection": {
+    "name": "Domain",
+    "pageId": "Aankoop",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "UOM_OPTIONS",
+        "value": "[{\n  label: \"Stuks\",\n  value: \"PCS\"\n}, {\n  label: \"Gram\",\n  value: \"GR\"\n}, {\n  label: \"Mm\",\n  value: \"MM\"\n}]"
+      },
+      {
+        "name": "RECEIPT_STATUS",
+        "value": "[{\n  label: \"Open\",\n  value: \"Open\"\n}, {\n  label: \"Gedeeltelijk ontvangen\",\n  value: \"PartiallyReceived\"\n}, {\n  label: \"Volledig ontvangen\",\n  value: \"Received\"\n}]"
+      },
+      {
+        "name": "PURCH_ORDER_STAGES",
+        "value": "[{\n  label: \"Aangemaakt\",\n  value: \"Draft\"\n}, {\n  label: \"Verzonden\",\n  value: \"Sent\"\n}, {\n  label: \"Gereed\",\n  value: \"Completed\"\n}]"
+      },
+      {
+        "name": "Invent_GROUP_TYPE",
+        "value": "{\n  PURCH_DELIVERY: \"PurchDelivery\",\n  SALES_SHIPMENT: \"SalesShipment\",\n  PROD_ORDER: \"ProdOrder\",\n  ADJUSTMENT: \"Adjustment\",\n  TRANSFER: \"Transfer\"\n}"
+      },
+      {
+        "name": "Invent_REF_TYPE",
+        "value": "{\n  PURCH_DELIVERY_LINE: \"PurchDeliveryLine\",\n  SALES_DELIVERY_LINE: \"SalesDeliveryLine\",\n  PROD_ORDER: \"ProdOrder\",\n  PROD_ORDER_BOMLINE: \"ProdOrderBomLine\"\n}"
+      },
+      {
+        "name": "Invent_TX_TYPE",
+        "value": "{\n  PURCH_RECEIPT: \"PURCH_RECEIPT\",\n  SALES_ISSUE: \"SALES_ISSUE\",\n  PROD_OUTPUT: \"PROD_OUTPUT\",\n  PROD_CONSUME: \"PROD_CONSUME\",\n  ADJUSTMENT: \"ADJUSTMENT\",\n  TRANSFER_OUT: \"TRANSFER_OUT\",\n  TRANSFER_IN: \"TRANSFER_IN\"\n}"
+      }
+    ]
+  }
+}
